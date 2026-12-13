@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Interview Prep Checklist</title>
-<meta name="claude:search" content="A tick-off interview preparation checklist for a 6-year full stack engineer covering JavaScript, React, Next.js, Python, FastAPI, MySQL, RAG, LangGraph, MCP, AWS and system design. Every topic is split into basic, mid and senior questions, with progress bars and level filters. Resembles a study tracker or revision planner.">
+<meta name="theme-color" content="#2f5bd8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,33 +50,105 @@ li input:checked+.x{color:var(--muted);text-decoration:line-through}
 .ans code{font-family:ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
 .cd{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;overflow-x:auto;white-space:pre}
 .adds{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.adds input{flex:1;min-width:180px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
-.addq{display:flex;gap:6px;padding:4px 8px 10px;flex-wrap:wrap}.addq input,.addq select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}.addq input{flex:1;min-width:160px}
+.addq{display:flex;gap:6px;padding:4px 8px 10px;flex-wrap:wrap}.addq input,.addq select,.addq textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}.addq input{flex:1;min-width:160px}.addq textarea{flex:1 1 100%;min-height:80px}
 .ans .sm{margin:8px 6px 0 0}.ed{width:100%;min-height:120px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .hide{display:none}
 .note{color:var(--muted);font-size:14px;margin-top:20px}
+
+button{transition:background .15s,border-color .15s,transform .05s}button:hover{border-color:var(--accent)}button:active{transform:scale(.97)}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#2f5bd8,#7a3fc2);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 12px 30px -14px rgba(47,91,216,.6)}
+.hero h1{margin:0 0 4px;color:#fff}.hero .sub{color:rgba(255,255,255,.88);margin:0 0 12px;font-size:14px}
+.stats{display:flex;gap:6px;flex-wrap:wrap}.st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
+.ring span{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(40,40,140,.85);font:700 18px 'Bricolage Grotesque',Figtree,sans-serif;color:#fff}
+.top{backdrop-filter:blur(8px)}
+.search{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin-top:10px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+details{box-shadow:0 1px 2px rgba(20,33,61,.05);transition:box-shadow .2s,border-color .2s}
+details:hover{box-shadow:0 8px 20px -12px rgba(20,33,61,.35)}
+details.done{border-color:var(--b)}details.done .t::after{content:" \2713";color:var(--b)}
+summary::after{content:"\203A";font-size:24px;line-height:1;color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+li{border-left:3px solid transparent;border-radius:8px;margin:2px 0}
+li[data-l="b"]:hover{border-left-color:var(--b)}li[data-l="m"]:hover{border-left-color:var(--m)}li[data-l="s"]:hover{border-left-color:var(--s)}
+.ans{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+li .x{min-width:0}.cd{max-width:100%}.ans{overflow-x:auto}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;background:var(--accent);color:#fff;border:0;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);z-index:9}
+@media (max-width:600px){
+  .wrap{padding:12px 12px 88px}
+  .hero{gap:12px;border-radius:16px;align-items:flex-start}
+  .hero h1{font-size:22px}.hero .sub{font-size:13px}
+  .ring{width:60px;height:60px}.ring span{width:46px;height:46px;font-size:14px}
+  .top{padding:8px 0 10px;margin-bottom:10px}
+  .search{padding:12px 14px;min-height:46px}
+  .filters{display:flex;gap:6px}
+  #filters button{flex:1;min-height:42px}
+  .tools button{flex:1 1 40%;min-height:42px}
+  summary{padding:14px 12px;min-height:52px}
+  summary .mini{width:40px}
+  li label{padding:12px 6px}
+  li input{width:22px;height:22px;margin-top:2px}
+  .lv{font-size:11px;padding:2px 7px}
+  .ab{margin-left:38px;min-height:36px;padding:6px 12px}
+  .ans{margin:0 4px 10px 38px;padding:10px}
+  .ans .sm{min-height:36px;margin:8px 6px 0 0}
+  .ed{min-height:160px}
+  .addq{flex-direction:column;padding:8px 10px 12px}
+  .addq input,.addq select,.addq textarea,.addq button{width:100%;flex:none;min-height:44px}
+  .addq textarea{min-height:100px}
+  .adds{flex-direction:column}.adds input,.adds button{width:100%;min-height:44px}
+}
+@media (min-width:601px){.fab{right:max(16px,calc(50vw - 380px))}}
+
+.ans .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ans .acts button{margin:0;padding:8px 14px;font-weight:600;font-size:14px}
+.b-edit{border-color:var(--accent);color:var(--accent)}
+.b-save{background:#1d8a6a;border-color:#1d8a6a;color:#fff}
+.b-cancel{border-color:var(--muted);color:var(--muted)}
+.b-ghost{border-style:dashed;color:var(--muted);margin-left:auto!important}
+.b-del{border-color:#e5484d;color:#e5484d}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.fbar.hide{display:none}
+.fl{flex:1 1 100%;font-size:12px;color:var(--muted)}
+.ans .fmt{margin:0;padding:6px 10px;font-size:13px;border-radius:8px;min-height:36px}
+.f-highlight{background:var(--mf)}.f-bold{font-weight:800}.f-underline{text-decoration:underline}.f-italic{font-style:italic}.f-strike{text-decoration:line-through}
+.f-green{background:var(--bf);color:var(--b)}.f-red{color:#e5484d;border-color:#e5484d}.f-code{font-family:ui-monospace,Menlo,monospace}
+@media (max-width:600px){.ans .acts button{min-height:42px}.b-ghost{margin-left:0!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Interview prep checklist</h1>
-<p class="sub">Ovvonnaiyum vaaya sollitu 2 min la explain panna mudinjaa mattum tick pannunga. Progress inga save aagum.</p>
+<header class="hero">
+  <div>
+    <h1>Interview prep checklist</h1>
+    <p class="sub">Ovvonnaiyum vaaya sollitu 2 min la explain panna mudinjaa mattum tick pannunga. Progress inga save aagum.</p>
+    <div class="stats"><span class="st" id="stb"></span><span class="st" id="stm"></span><span class="st" id="sts"></span></div>
+  </div>
+  <div class="ring" id="ring"><span id="rp">0%</span></div>
+</header>
 <div class="top">
   <div class="row"><div class="bar"><i id="all"></i></div><div class="pct" id="pct">0 / 0</div></div>
-  <div class="filters" id="filters">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="b" aria-pressed="false">Basic</button>
-    <button data-f="m" aria-pressed="false">Mid</button>
-    <button data-f="s" aria-pressed="false">Senior</button>
-    <span class="spacer"></span>
-    <button id="reset">Reset all</button>
-  </div>
+  <input class="search" id="q" type="search" placeholder="Search questions..." aria-label="Search questions">
 </div>
+<div class="filters" id="filters" style="margin:0 0 8px">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="b" aria-pressed="false">Basic</button>
+  <button data-f="m" aria-pressed="false">Mid</button>
+  <button data-f="s" aria-pressed="false">Senior</button>
+</div>
+<div class="tools"><button id="exa">Expand all</button><button id="cla">Collapse all</button><button id="reset">Reset all</button><button id="theme">Dark / Light</button></div>
+<div class="empty hide" id="empty">Match aagura question illa.</div>
 <div id="list"></div>
 <div class="adds"><input id="ns" placeholder="Pudhu section name (e.g. Docker, Redis)" aria-label="New section name"><button id="nsb">Add section</button></div>
-<div class="adds"><button id="bk">Backup</button><button id="rb">Restore</button><button id="gs" class="hide">Sign in with Google</button><span id="bm" style="color:var(--muted);font-size:14px;align-self:center"></span></div>
-<textarea id="bta" class="ed hide" style="margin-top:8px" aria-label="Backup data"></textarea>
+<div class="adds"><button id="exp">Export backup</button><button id="imp">Import backup</button><input type="file" id="impf" accept="application/json" class="hide"></div>
 <p class="note">Answer theriyalana honest ah sollunga: "Idhula hands-on illa, aana concept ippadi nu purinjukitten." Resume la irukkardha mattum prepare pannunga.</p>
+<p class="note">Data indha browser la mattum save aagum. Vera device/browser ku maatha "Export backup" panni, angu "Import backup" use pannunga.</p>
 </div>
+<button class="fab hide" id="up" aria-label="Back to top">&uarr;</button>
 <script>
 var D=[
 ["JavaScript",["b|var / let / const, hoisting","b|== vs ===","b|map, filter, reduce, forEach","b|Arrow vs normal function","b|Spread, rest, destructuring","m|Closures with a real use case","m|Promise, async/await, error handling","m|this, call / apply / bind","m|Prototype and inheritance","m|Shallow vs deep copy","m|Write debounce and throttle","s|Event loop: microtask vs macrotask output questions","s|Memory leaks and garbage collection","s|Promise.all vs allSettled vs race","s|XSS, CSRF, CORS","s|Browser rendering: reflow vs repaint"]],
@@ -178,11 +250,11 @@ var A=[[
 var LN={b:"Basic",m:"Mid",s:"Senior"},S={},filt="all";
 try{S=JSON.parse(localStorage.getItem("prep-checks")||"{}")||{}}catch(e){S={}}
 var E={};try{E=JSON.parse(localStorage.getItem("prep-answers")||"{}")||{}}catch(e){E={}}
-function saveE(){try{localStorage.setItem("prep-answers",JSON.stringify(E))}catch(e){}push()}
+function saveE(){try{localStorage.setItem("prep-answers",JSON.stringify(E))}catch(e){}}
 var C={};try{C=JSON.parse(localStorage.getItem("prep-custom")||"{}")||{}}catch(e){C={}}
-function saveC(){try{localStorage.setItem("prep-custom",JSON.stringify(C))}catch(e){}push()}
+function saveC(){try{localStorage.setItem("prep-custom",JSON.stringify(C))}catch(e){}}
 var CS=[];try{CS=JSON.parse(localStorage.getItem("prep-sections")||"[]")||[]}catch(e){CS=[]}
-function saveCS(){try{localStorage.setItem("prep-sections",JSON.stringify(CS))}catch(e){}push()}
+function saveCS(){try{localStorage.setItem("prep-sections",JSON.stringify(CS))}catch(e){}}
 function ALL(){return D.map(function(s,i){return [s[0],s[1],i]}).concat(CS.map(function(s){return [s.t,[],"s_"+s.id]}))}
 function mk(t){var b=document.createElement("button");b.textContent=t;b.className="ab sm";return b}
 var TK={"**":["mark",""],"!!":["b",""],"++":["u",""],"@@":["em",""],"~~":["s",""],"%%":["span","gr"],"^^":["span","rd"]};
@@ -191,7 +263,7 @@ function fmt(el,txt){el.textContent="";txt.split("\n").forEach(function(ln){ln=l
   if(/^(function |Example: function|const |let |@app|def |class )/.test(ln)){var c=document.createElement("div");c.className="cd";c.textContent=ln.replace(/^Example:\s*/,"");el.appendChild(c);return}
   var parts=ln.charAt(0)==="-"?[ln.replace(/^-\s*/,"")]:ln.replace(/\.\s+(?=[A-Z])/g,".\u0001").split("\u0001");
   parts.forEach(function(p){p=p.trim();if(!p)return;var b=document.createElement("div");b.className="bp";var mt=p.match(/^([^:*]{2,40}):\s+(.*)$/);if(mt){var g=document.createElement("strong");g.textContent=mt[1]+":";b.appendChild(g);b.appendChild(document.createTextNode(" "));inl(b,mt[2])}else inl(b,p);el.appendChild(b)})})}
-function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}push()}
+function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}}
 var list=document.getElementById("list");
 function render(){
 var op={},first=!list.children.length;
@@ -214,26 +286,27 @@ ALL().forEach(function(sec,pos){var si=sec[2];
     lb.appendChild(cb);lb.appendChild(x);lb.appendChild(lv);li.appendChild(lb);ul.appendChild(li);
     var def=(A[si]||[])[ii]||"",bt=document.createElement("button"),box=document.createElement("div"),vw=document.createElement("div"),ta=document.createElement("textarea"),ctl=document.createElement("div");
     bt.className="ab";box.className="ans hide";ta.className="ed hide";ta.placeholder="Text select pannitu keela irukkura button tap pannunga. '- ' line munnadi = bullet point";
-    var eb=mk("Edit"),sv=mk("Save"),hb=document.createElement("span"),rd=mk("Reset to default");sv.classList.add("hide");hb.classList.add("hide");
+    var eb=mk("Edit"),sv=mk("Save"),hb=document.createElement("span"),rd=mk("Reset to default");sv.classList.add("hide");hb.className="fbar hide";eb.classList.add("b-edit");sv.classList.add("b-save");rd.classList.add("b-ghost");var fl=document.createElement("div");fl.className="fl";fl.textContent="Text select pannitu, style tap pannunga:";hb.appendChild(fl);
     function cur(){return E[k]!==undefined?E[k]:def}
     function lab(){bt.textContent=box.classList.contains("hide")?(cur()?"Show answer":"Add answer"):"Hide answer"}
-    function paint(){fmt(vw,cur()||"Answer innum illa. Edit pannitu ungaloda answer ezhudhunga.");vw.classList.remove("hide");ta.classList.add("hide");sv.classList.add("hide");hb.classList.add("hide");eb.textContent="Edit";lab()}
-    eb.addEventListener("click",function(){if(!ta.classList.contains("hide")){paint()}else{ta.value=cur();ta.classList.remove("hide");vw.classList.add("hide");sv.classList.remove("hide");hb.classList.remove("hide");eb.textContent="Cancel"}});
+    function paint(){fmt(vw,cur()||"Answer innum illa. Edit pannitu ungaloda answer ezhudhunga.");vw.classList.remove("hide");ta.classList.add("hide");sv.classList.add("hide");hb.classList.add("hide");eb.textContent="Edit";eb.classList.remove("b-cancel");lab()}
+    eb.addEventListener("click",function(){if(!ta.classList.contains("hide")){paint()}else{ta.value=cur();ta.classList.remove("hide");vw.classList.add("hide");sv.classList.remove("hide");hb.classList.remove("hide");eb.textContent="Cancel";eb.classList.add("b-cancel")}});
     sv.addEventListener("click",function(){var v=ta.value.trim();if(v===def)delete E[k];else E[k]=v;saveE();paint()});
     rd.addEventListener("click",function(){delete E[k];saveE();paint()});
     bt.addEventListener("click",function(){box.classList.toggle("hide");lab()});
-    [["Highlight","**"],["Bold","!!"],["Underline","++"],["Italic","@@"],["Strike","~~"],["Green","%%"],["Red","^^"],["Code","`"]].forEach(function(o){var b=mk(o[0]);b.addEventListener("click",function(){var s=ta.selectionStart,e=ta.selectionEnd;if(s===e)return;ta.value=ta.value.slice(0,s)+o[1]+ta.value.slice(s,e)+o[1]+ta.value.slice(e)});hb.appendChild(b)});
-    ctl.appendChild(eb);ctl.appendChild(sv);ctl.appendChild(hb);ctl.appendChild(rd);
-    if(p[2]){var dl=mk("Delete question");dl.addEventListener("click",function(){C[si]=(C[si]||[]).filter(function(x){return x.split("|")[2]!==p[2]});delete E[k];delete S[k];saveC();saveE();save();render();update()});ctl.appendChild(dl)}box.appendChild(vw);box.appendChild(ta);box.appendChild(ctl);li.appendChild(bt);li.appendChild(box);paint();
+    [["Highlight","**"],["Bold","!!"],["Underline","++"],["Italic","@@"],["Strike","~~"],["Green","%%"],["Red","^^"],["Code","`"]].forEach(function(o){var b=mk(o[0]);b.className="fmt f-"+o[0].toLowerCase();b.addEventListener("click",function(){var s=ta.selectionStart,e=ta.selectionEnd;if(s===e)return;ta.value=ta.value.slice(0,s)+o[1]+ta.value.slice(s,e)+o[1]+ta.value.slice(e)});hb.appendChild(b)});
+    ctl.className="acts";ctl.appendChild(sv);ctl.appendChild(eb);ctl.appendChild(rd);
+    if(p[2]){var dl=mk("Delete question");dl.classList.add("b-del");dl.addEventListener("click",function(){C[si]=(C[si]||[]).filter(function(x){return x.split("|")[2]!==p[2]});delete E[k];delete S[k];saveC();saveE();save();render();update()});ctl.appendChild(dl)}box.appendChild(vw);box.appendChild(hb);box.appendChild(ta);box.appendChild(ctl);li.appendChild(bt);li.appendChild(box);paint();
   });
   d.appendChild(ul);
   var f=document.createElement("div");f.className="addq";
   var sel=document.createElement("select");sel.setAttribute("aria-label","Level");[["b","Basic"],["m","Mid"],["s","Senior"]].forEach(function(o){var op2=document.createElement("option");op2.value=o[0];op2.textContent=o[1];sel.appendChild(op2)});
   var inp=document.createElement("input");inp.placeholder="Pudhu question inga ezhudhunga";inp.setAttribute("aria-label","New question");
+  var ta2=document.createElement("textarea");ta2.placeholder="Answer (optional). '- ' munnadi = bullet point";ta2.setAttribute("aria-label","New answer");
   var ad=document.createElement("button");ad.textContent="Add question";
-  function addQ(){var t=inp.value.trim().replace(/\|/g,"/");if(!t)return;(C[si]=C[si]||[]).push(sel.value+"|"+t+"|c"+Date.now().toString(36));saveC();render();update()}
+  function addQ(){var t=inp.value.trim().replace(/\|/g,"/");if(!t)return;var id="c"+Date.now().toString(36);(C[si]=C[si]||[]).push(sel.value+"|"+t+"|"+id);var a=ta2.value.trim();if(a){E[si+":"+id]=a;saveE()}saveC();render();update()}
   ad.addEventListener("click",addQ);inp.addEventListener("keydown",function(e){if(e.key==="Enter")addQ()});
-  f.appendChild(sel);f.appendChild(inp);f.appendChild(ad);
+  f.appendChild(sel);f.appendChild(inp);f.appendChild(ta2);f.appendChild(ad);
   if(typeof si==="string"){var dsb=document.createElement("button");dsb.textContent="Delete section";dsb.addEventListener("click",function(){if(!dsb.dataset.a){dsb.dataset.a=1;dsb.textContent="Tap again to delete";return}CS=CS.filter(function(x){return "s_"+x.id!==si});delete C[si];saveCS();saveC();render();update()});f.appendChild(dsb)}
   d.appendChild(f);list.appendChild(d);
 });}
@@ -241,26 +314,33 @@ render();
 var ns=document.getElementById("ns");
 function addS(){var t=ns.value.trim();if(!t)return;CS.push({id:Date.now().toString(36),t:t});saveCS();ns.value="";render();update();var ds=list.querySelectorAll("details");if(ds.length){var l=ds[ds.length-1];l.open=true;l.scrollIntoView()}}
 document.getElementById("nsb").addEventListener("click",addS);ns.addEventListener("keydown",function(e){if(e.key==="Enter")addS()});
-var bkb=document.getElementById("bk"),rsb=document.getElementById("rb"),bta=document.getElementById("bta"),bmsg=document.getElementById("bm");
-bkb.addEventListener("click",function(){bta.value=JSON.stringify({S:S,E:E,C:C,CS:CS});bta.classList.remove("hide");bta.select();bmsg.textContent="Indha text muzhusaiyum copy pannitu notes app la save pannunga.";try{navigator.clipboard.writeText(bta.value).then(function(){bmsg.textContent="Copy aagiduchu. Notes app la paste pannitu vechukonga."},function(){})}catch(e){}});
-rsb.addEventListener("click",function(){if(bta.classList.contains("hide")||!bta.value.trim()){bta.value="";bta.classList.remove("hide");bta.focus();bmsg.textContent="Backup text ah inga paste pannitu, thirumba Restore tap pannunga.";return}
-  try{var d=JSON.parse(bta.value);if(!d||typeof d!=="object"||Array.isArray(d))throw 0;S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();bta.value="";bta.classList.add("hide");render();update();bmsg.textContent="Restore aagiduchu."}catch(e){bmsg.textContent="Idhu sariyaana backup text illa. Muzhu text ah paste pannunga."}});
+var qs="";
 function update(){
-  var tot=0,done=0;
+  var tot=0,done=0,vis=0,T={b:[0,0],m:[0,0],s:[0,0]};
   Array.prototype.forEach.call(list.children,function(d){
-    var n=0,c=0,lis=d.querySelectorAll("li");
+    var n=0,c=0,v=0,lis=d.querySelectorAll("li");
     Array.prototype.forEach.call(lis,function(li){
-      var show=filt==="all"||li.dataset.l===filt;
-      li.classList.toggle("hide",!show);
-      if(show){n++;if(li.querySelector("input").checked)c++}
+      var l=li.dataset.l,ok=li.querySelector("input").checked,inF=filt==="all"||l===filt;
+      T[l][0]++;if(ok)T[l][1]++;
+      var mt=!qs||li.querySelector(".x").textContent.toLowerCase().indexOf(qs)>-1;
+      li.classList.toggle("hide",!(inF&&mt));
+      if(inF){n++;if(ok)c++}
+      if(inF&&mt)v++;
     });
-    d.classList.toggle("hide",n===0&&lis.length>0);
+    d.classList.toggle("hide",lis.length>0?v===0:!!qs);
+    if(qs&&v>0)d.open=true;
+    d.classList.toggle("done",n>0&&c===n);
     d.querySelector(".c").textContent=c+" / "+n;
     d.querySelector(".mini i").style.width=(n?c/n*100:0)+"%";
-    tot+=n;done+=c;
+    tot+=n;done+=c;vis+=v;
   });
-  document.getElementById("all").style.width=(tot?done/tot*100:0)+"%";
+  var pc=tot?Math.round(done/tot*100):0;
+  document.getElementById("all").style.width=pc+"%";
   document.getElementById("pct").textContent=done+" / "+tot;
+  document.getElementById("rp").textContent=pc+"%";
+  document.getElementById("ring").style.setProperty("--p",pc);
+  ["b","m","s"].forEach(function(k){document.getElementById("st"+k).textContent=LN[k]+" "+T[k][1]+"/"+T[k][0]});
+  document.getElementById("empty").classList.toggle("hide",vis>0||!list.children.length);
 }
 document.getElementById("filters").addEventListener("click",function(e){
   var f=e.target.getAttribute("data-f");if(!f)return;
@@ -275,44 +355,31 @@ rs.addEventListener("click",function(){
   Array.prototype.forEach.call(document.querySelectorAll("li input"),function(c){c.checked=false});
   update();
 });
-update();
-var ready=false,ref=null,pt=null;
-function push(){if(!ref||!ready)return;clearTimeout(pt);pt=setTimeout(function(){try{ref.set({json:JSON.stringify({S:S,E:E,C:C,CS:CS})}).catch(function(){})}catch(e){}},800)}
-(async function(){
-  try{
-    var db=await claude.use("db"),us=await claude.use("user");
-    if(!db||!us)return;
-    var id=await us.id();
-    ref=db.doc("data/users/"+id+"/prep");
-    var snap=await ref.get();
-    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){ref=null;return}
-    if(snap.exists){var d=JSON.parse(snap.data().json);S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();render();update()}
-    ready=true;
-    if(!snap.exists)push();
-    document.getElementById("bm").textContent="Account sync on: ungaloda edits Claude account la save aagudhu.";
-  }catch(e){}
-})();
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-var cfg={apiKey:"AIzaSyC0WsBpWZqPSJumMU611Ly7Xpo2gONoJ-c",authDomain:"naal-planner-e5c5b.firebaseapp.com",projectId:"naal-planner-e5c5b",storageBucket:"naal-planner-e5c5b.firebasestorage.app",messagingSenderId:"427965946935",appId:"1:427965946935:web:9e943458ff0adb0fc833b2"};
-var app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
-var gs=document.getElementById("gs"),bm=document.getElementById("bm");
-gs.addEventListener("click",async function(){try{if(auth.currentUser){await signOut(auth)}else{await signInWithPopup(auth,new GoogleAuthProvider())}}catch(e){bm.textContent="Sign in aagala ("+(e.code||"error")+")"}});
-onAuthStateChanged(auth,async function(u){
-  ref=null;ready=false;gs.classList.remove("hide");
-  if(!u){gs.textContent="Sign in with Google (sync)";return}
-  gs.textContent="Sign out";
-  try{
-    var dref=doc(fs,"interviewPrep",u.uid),snap=await getDoc(dref);
-    if(snap.exists()){var d=JSON.parse(snap.data().json);S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();render();update()}
-    ref={set:function(o){return setDoc(dref,o)}};ready=true;
-    if(!snap.exists())push();
-    bm.textContent="Sync on: "+(u.email||"")+". Ungaloda edits Google account la save aagudhu.";
-  }catch(e){bm.textContent="Sync error ("+(e.code||"unknown")+"). Edits indha browser la mattum save aagum."}
+document.getElementById("exp").addEventListener("click",function(){
+  var b=new Blob([JSON.stringify({S:S,E:E,C:C,CS:CS})],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="prep-backup.json";a.click();
 });
+var im=document.getElementById("impf");
+document.getElementById("imp").addEventListener("click",function(){im.click()});
+im.addEventListener("change",function(){
+  var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);S=o.S||{};E=o.E||{};C=o.C||{};CS=o.CS||[];save();saveE();saveC();saveCS();render();update()}catch(e){alert("Invalid backup file")}};
+  if(im.files[0])r.readAsText(im.files[0]);
+  im.value="";
+});
+document.getElementById("q").addEventListener("input",function(e){qs=e.target.value.trim().toLowerCase();update()});
+document.getElementById("exa").addEventListener("click",function(){Array.prototype.forEach.call(list.children,function(d){d.open=true})});
+document.getElementById("cla").addEventListener("click",function(){Array.prototype.forEach.call(list.children,function(d){d.open=false})});
+var root=document.documentElement;
+try{var sth=localStorage.getItem("prep-theme");if(sth)root.setAttribute("data-theme",sth)}catch(e){}
+document.getElementById("theme").addEventListener("click",function(){
+  var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";
+  root.setAttribute("data-theme",nx);try{localStorage.setItem("prep-theme",nx)}catch(e){}
+});
+var up=document.getElementById("up");
+window.addEventListener("scroll",function(){up.classList.toggle("hide",window.scrollY<500)},{passive:true});
+up.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+update();
 </script>
 </body>
 </html>
