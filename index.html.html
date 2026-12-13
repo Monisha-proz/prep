@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interview Prep Checklist</title>
+<meta name="claude:search" content="A tick-off interview preparation checklist for a 6-year full stack engineer covering JavaScript, React, Next.js, Python, FastAPI, MySQL, RAG, LangGraph, MCP, AWS and system design. Every topic is split into basic, mid and senior questions, with progress bars and level filters. Resembles a study tracker or revision planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--accent:#2f5bd8;--b:#1d8a6a;--m:#b87400;--s:#7a3fc2;--bf:#e2f4ee;--mf:#fbf0d9;--sf:#efe6fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--surface:#18203a;--ink:#e8ecf7;--muted:#98a2bd;--line:#2a3558;--accent:#7b9bff;--b:#4fd0a5;--m:#f0b84a;--s:#c39bff;--bf:#14352c;--mf:#3a2e12;--sf:#2c2147;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--surface:#18203a;--ink:#e8ecf7;--muted:#98a2bd;--line:#2a3558;--accent:#7b9bff;--b:#4fd0a5;--m:#f0b84a;--s:#c39bff;--bf:#14352c;--mf:#3a2e12;--sf:#2c2147;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 clamp(26px,6vw,36px)/1.15 'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.pct{font-weight:600;min-width:84px;text-align:right}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spacer{flex:1}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1}
+summary .c{color:var(--muted);font-weight:500;font-size:14px}
+summary .mini{width:56px;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+summary .mini i{display:block;height:100%;background:var(--b);width:0}
+details[open] summary{border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:6px 8px 8px}
+li label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}
+li label:hover{background:var(--bg)}
+li input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+li .x{flex:1}
+li input:checked+.x{color:var(--muted);text-decoration:line-through}
+.lv{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;flex:none;margin-top:2px}
+.lv.b{background:var(--bf);color:var(--b)}.lv.m{background:var(--mf);color:var(--m)}.lv.s{background:var(--sf);color:var(--s)}
+.ab{margin:0 0 6px 40px;padding:3px 10px;font-size:13px}.ans{margin:0 6px 8px 40px;padding:10px 12px;background:var(--bg);border-left:3px solid var(--accent);border-radius:6px;font-size:15px;white-space:pre-line}
+.hide{display:none}
+.note{color:var(--muted);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Interview prep checklist</h1>
+<p class="sub">Ovvonnaiyum vaaya sollitu 2 min la explain panna mudinjaa mattum tick pannunga. Progress inga save aagum.</p>
+<div class="top">
+  <div class="row"><div class="bar"><i id="all"></i></div><div class="pct" id="pct">0 / 0</div></div>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="b" aria-pressed="false">Basic</button>
+    <button data-f="m" aria-pressed="false">Mid</button>
+    <button data-f="s" aria-pressed="false">Senior</button>
+    <span class="spacer"></span>
+    <button id="reset">Reset all</button>
+  </div>
+</div>
+<div id="list"></div>
+<p class="note">Answer theriyalana honest ah sollunga: "Idhula hands-on illa, aana concept ippadi nu purinjukitten." Resume la irukkardha mattum prepare pannunga.</p>
+</div>
+<script>
+var D=[
+["JavaScript",["b|var / let / const, hoisting","b|== vs ===","b|map, filter, reduce, forEach","b|Arrow vs normal function","b|Spread, rest, destructuring","m|Closures with a real use case","m|Promise, async/await, error handling","m|this, call / apply / bind","m|Prototype and inheritance","m|Shallow vs deep copy","m|Write debounce and throttle","s|Event loop: microtask vs macrotask output questions","s|Memory leaks and garbage collection","s|Promise.all vs allSettled vs race","s|XSS, CSRF, CORS","s|Browser rendering: reflow vs repaint"]],
+["React",["b|Virtual DOM","b|Props vs state","b|useState, useEffect","b|Keys in lists","b|Controlled vs uncontrolled","m|useEffect dependency array and cleanup","m|useRef, useMemo, useCallback","m|Context vs Redux","m|Custom hooks","m|Lazy loading, Suspense","m|Form validation approach","s|Why and when re-render happens (reconciliation)","s|Performance: profiling, memo, virtualization","s|State management architecture decision","s|Error boundaries","s|Finding a memory leak","s|Testing strategy with Jest: what to mock"]],
+["Next.js, Redux, TanStack Query",["b|Next.js vs React","b|Routing, Link, Image","b|Redux: store, action, reducer","m|SSR vs SSG vs CSR, when to use which","m|Server vs client components","m|TanStack Query: caching, refetch, invalidation","m|Redux vs Context vs TanStack Query","s|Hydration errors","s|Next.js caching layers","s|SEO, Core Web Vitals, Lighthouse","s|Reducing bundle size"]],
+["HTML, CSS, Angular",["b|Semantic HTML","b|Flexbox vs Grid","b|Box model, position","b|Responsive design, media queries","m|Accessibility basics","m|CSS specificity","m|Angular: component, service, module","m|Angular: RxJS basics, change detection"]],
+["Micro-frontend and ERP project",["b|What is micro-frontend","b|Modules you built in the ERP","m|Why you chose micro-frontend","m|Reusable component design","m|Dashboard data flow, 2 min explanation","s|Module Federation and module communication","s|Shared state and shared dependencies","s|What happens if one module fails","s|Large tables: pagination vs virtualization"]],
+["Python",["b|list, tuple, set, dict","b|Mutable vs immutable","b|*args and **kwargs","b|Exception handling","b|List comprehension","m|Decorators","m|Generators and iterators","m|Context managers (with)","m|Mutable default argument problem","m|OOP: inheritance, dunder methods","s|GIL, threading vs multiprocessing vs asyncio","s|Blocking call inside an async endpoint","s|Memory management","s|Type hints and pytest","b|Coding: palindrome, anagram, two-sum"]],
+["FastAPI, Django, Flask",["b|REST principles, HTTP methods, status codes","b|Basic CRUD in FastAPI","b|Pydantic","m|def vs async def","m|Dependency injection","m|Middleware and CORS","m|JWT flow, access vs refresh token","m|Django ORM and migrations","m|FastAPI vs Django vs Flask","s|N+1 problem, select_related / prefetch_related","s|Rate limiting, versioning, pagination","s|Idempotency for payments","s|Token theft, logout, revoke","s|Background tasks and queues (Celery)","s|Error handling and logging design"]],
+["MySQL",["b|INNER vs LEFT JOIN","b|GROUP BY, HAVING","b|Primary, foreign, unique key","b|Second highest salary, find duplicates","m|Indexes: when they help, when they hurt","m|Normalization","m|ACID and transactions","m|Hotel booking schema design","m|EXPLAIN","s|Isolation levels and deadlocks","s|Pessimistic vs optimistic locking","s|Preventing double booking","s|Slow query on a huge table","s|Replication, caching, scaling"]],
+["LLM and RAG",["b|LLM, token, context window","b|Prompt, system prompt, few-shot","b|Embeddings","b|RAG vs fine-tuning","m|RAG pipeline step by step","m|Chunk size and overlap","m|Vector DB and cosine similarity","m|Structured output","m|Controlling hallucination","s|Hybrid search and reranking","s|Debugging a wrong answer","s|Evaluation: test set and metrics","s|Prompt injection, PII, guardrails","s|Cost and latency optimization","s|Streaming and caching"]],
+["LangGraph, LangChain, MCP, Agents",["b|What is LangChain","b|Chain vs agent","b|Tool calling","m|LangChain vs LangGraph","m|State, node, edge","m|Conditional routing","m|MCP: server vs client, tool schema","m|Conversation memory","s|Human-in-the-loop and checkpointer","s|Stopping an infinite agent loop","s|Handling a wrong tool call","s|Payment step failure and retry","s|Testing and evaluating agents","s|Destiin full architecture on a whiteboard"]],
+["AWS and Cloud AI (only if on your resume)",["b|Lambda, S3, EC2 basics","b|What is Bedrock","m|API Gateway + Lambda flow","m|IAM role vs policy","m|CloudWatch logs","m|Bedrock model invocation","m|Bedrock vs Azure AI Foundry","s|Cold start and concurrency","s|Least privilege","s|Secrets management","s|Cost control"]],
+["System design",["m|REST API design","m|Caching basics","m|Monolith vs microservices","s|Hotel booking system: full design","s|AI chatbot for 10k users","s|Payments, webhooks, duplicate payment","s|Fast search with availability","s|Logging, monitoring, alerts"]],
+["Debugging scenarios",["m|API is slow: step by step","m|Page load is slow","s|LLM gives a wrong answer sometimes","s|Memory leak","s|Production issue with no logs"]],
+["Git, testing, tools",["b|Git merge vs rebase, branching","b|Postman, Chrome DevTools","m|Jest: unit tests and mocking","m|What you check in a code review","s|CI/CD basics"]],
+["HR and behavioural",["b|Tell me about yourself (1 min)","b|Why are you changing jobs","b|Salary and notice period","m|Biggest challenge (STAR)","m|How you moved from frontend to AI / full stack","m|MCA while working","s|Biggest technical decision and why","s|Team conflict and deadline pressure","s|Mentoring a junior","s|Where you see yourself in 5 years"]]
+];
+var A=[[
+"var: function-scoped, hoisted (value is undefined), can be redeclared. let: block-scoped, reassignable, in the temporal dead zone before its declaration. const: block-scoped, cannot be reassigned (object contents can still change). Use const by default, let when the value changes, avoid var.",
+"== converts types before comparing (0 == '0' is true). === compares value and type with no conversion. Always use ===.",
+"map returns a new array of transformed items. filter returns items that pass a test. reduce folds the array into one value. forEach just loops and returns nothing. Use map/filter/reduce for data, forEach for side effects.",
+"Arrow functions have no own this, arguments or prototype, and cannot be used with new. They take this from the surrounding scope, so they suit callbacks. Normal functions get this from how they are called.",
+"Spread (...arr, ...obj) expands items, used to copy or merge. Rest (...args) collects the remaining items into an array. Destructuring pulls values out: const {a, b} = obj; const [x, y] = arr.",
+"A closure is a function that remembers variables from the scope where it was created, even after that scope has finished. Uses: private state, debounce timers, memoization, event handlers.\nExample: function counter(){let c=0; return () => ++c}",
+"A Promise represents a value that arrives later (pending, fulfilled, rejected). async/await is syntax over promises that reads like sync code. Handle errors with .catch or try/catch around await. await pauses only that function, not the whole thread.",
+"this depends on how a function is called: object method gives that object, plain call gives undefined (strict mode), new gives the new object. call(thisArg, a, b) and apply(thisArg, [a, b]) call immediately with a chosen this. bind returns a new function with this fixed.",
+"Every object has a hidden link to its prototype. If a property is not found, JS looks up the prototype chain. Classes are syntax over this. Methods on the prototype are shared by all instances, which saves memory.",
+"Shallow copy (spread, Object.assign) copies only the top level, nested objects are still shared. Deep copy duplicates everything: structuredClone(obj) or lodash cloneDeep. JSON.parse(JSON.stringify()) loses functions, dates and undefined.",
+"Debounce: wait until the user stops for N ms, then run once (search box). Throttle: run at most once every N ms (scroll, resize).\nfunction debounce(fn, ms){let t; return (...a) => {clearTimeout(t); t = setTimeout(() => fn(...a), ms)}}",
+"JS is single-threaded. Order: run the call stack, then all microtasks (promise .then, await), then one macrotask (setTimeout, events), then repeat. So promise callbacks always run before setTimeout(0). Output order: sync code, promises, timeouts.",
+"Leaks happen when memory stays referenced: forgotten timers, listeners not removed, closures holding big objects, detached DOM nodes, growing global caches. Find them with the Chrome DevTools Memory tab (heap snapshots). GC frees objects that are no longer reachable (mark and sweep).",
+"Promise.all: waits for all, fails fast if any rejects. allSettled: waits for all and reports each success or failure. race: result of the first one to settle. Use all when everything is required, allSettled when partial failure is ok.",
+"XSS: attacker injects a script into your page. Prevent by escaping output, avoiding dangerouslySetInnerHTML, using a CSP header. CSRF: another site makes the browser send your cookie to your API. Prevent with SameSite cookies and CSRF tokens. CORS: browser rule that blocks cross-origin requests unless the server allows the origin in its headers.",
+"Reflow (layout) recalculates sizes and positions and is expensive. Repaint redraws pixels without changing layout. Changing width/top triggers reflow; changing color triggers repaint; transform and opacity are cheapest. Avoid reading layout properties and writing styles in a loop."
+],[
+"A lightweight JS copy of the real DOM. On a state change React builds a new virtual tree, diffs it with the old one, and updates only the changed real DOM nodes. This makes updates efficient.",
+"Props are inputs passed from the parent and are read-only. State is data owned by the component that can change and triggers a re-render.",
+"useState holds a value and a setter; setting it re-renders. useEffect runs side effects (API calls, subscriptions) after render, controlled by its dependency array.",
+"Keys let React identify which list item changed, moved or was removed. Use a stable unique id. Avoid array index when the list can reorder, because wrong keys cause bugs and wasted renders.",
+"Controlled: the form value lives in React state (value + onChange). Uncontrolled: the DOM holds the value and you read it with a ref. Controlled gives validation and instant control; uncontrolled is simpler for big forms (or use React Hook Form).",
+"[] runs once after the first render. [a, b] runs when a or b changes. No array runs after every render. Return a cleanup function to remove listeners, timers and subscriptions. Missing dependencies cause stale data bugs.",
+"useRef keeps a mutable value or DOM node without causing a re-render. useMemo caches a computed value. useCallback caches a function reference. Use them when a calculation is expensive or when passing props to memoized children (React.memo), not everywhere.",
+"Context suits low-frequency global values (theme, user) but every consumer re-renders when it changes. Redux gives a predictable store, devtools, middleware and selectors for large, frequently changing shared state. Small app: Context. Complex app with many updates: Redux Toolkit.",
+"A function starting with use that reuses stateful logic (it can call other hooks). Examples: useFetch, useDebounce, useLocalStorage. It shares logic, not state, between components.",
+"React.lazy(() => import('./Page')) loads a component only when needed, wrapped in Suspense with a fallback loader. Used for route-level splitting so the first bundle is smaller. Your resume mentions this, so be ready with the exact module where you applied it.",
+"Controlled inputs with onChange, validate on blur or submit, show field-level errors. For big forms use React Hook Form with Yup or Zod. Always validate on the server too.",
+"A component re-renders when its state or props change, its parent re-renders, or its context changes. React compares the new virtual tree with the old one (reconciliation) and commits only the differences. A re-render is not the same as a DOM update.",
+"Measure first with React DevTools Profiler and Lighthouse. Then: React.memo, useMemo/useCallback where proven, code splitting, list virtualization (react-window), debounce inputs, avoid creating new objects in props, keep state close to where it is used.",
+"Local state for UI, Context for small global values, Redux for complex client state, TanStack Query for server data (caching, refetch). Do not put server data in Redux by default. Decide by how often it changes and how many components share it.",
+"A class component with componentDidCatch / getDerivedStateFromError that catches render errors in its children and shows a fallback UI instead of crashing the whole app. It does not catch event handler or async errors.",
+"Symptoms: memory keeps growing, page slows down. Common causes: missing useEffect cleanup, listeners or timers not cleared, setState after unmount. Compare heap snapshots in DevTools. Fix with cleanup functions and AbortController for fetch.",
+"Jest + React Testing Library: test behavior the user sees (render, click, text), not implementation. Mock API calls and modules (jest.mock), not the component itself. Test validation, conditional UI and error states. Be ready to say what you actually tested in your project."
+],[
+"Next.js is a React framework that adds routing, server rendering (SSR/SSG), API routes, image optimization and code splitting out of the box. Better SEO and first-load speed than plain client-side React.",
+"File-based routing: app/dashboard/page.js becomes /dashboard. Link does client-side navigation with prefetch. next/image gives resizing, lazy loading and modern formats.",
+"The store holds app state. A component dispatches an action describing what happened; a reducer (pure function) returns the new state; subscribed components re-render. Redux Toolkit (createSlice) removes boilerplate.",
+"CSR: HTML is empty and the browser builds the page with JS (dashboards). SSR: server builds HTML on each request (fresh data, SEO pages). SSG: HTML built at build time (blogs, docs, fastest). ISR: SSG that revalidates after some time.",
+"Server components render on the server, send no JS to the browser, and can access the DB and secrets directly. Client components ('use client') run in the browser and handle state, effects and events. Default to server, use client only when interactivity is needed.",
+"A server-state library: caches API responses by query key, handles loading and error states, refetches on focus, retries, supports pagination. After a mutation call queryClient.invalidateQueries(['key']) to refresh stale data. Replaces manual useEffect fetching.",
+"TanStack Query for server data, Redux for complex shared client state, Context for small rarely-changing values. Using Query for API data and Redux/Zustand for UI state together is common.",
+"Happens when the server HTML differs from the first client render (Date.now, window checks, random values, invalid HTML nesting). Fix by rendering browser-only values inside useEffect, or suppressHydrationWarning for unavoidable cases.",
+"Next caches at several levels: request memoization, data cache (fetch results), full-route cache (static HTML) and the browser router cache. Control with revalidate, cache: 'no-store', and revalidatePath / revalidateTag after changes.",
+"SEO: SSR/SSG, metadata, semantic HTML, sitemap. Core Web Vitals: LCP (loading), INP (responsiveness), CLS (layout shift). Improve with image optimization, lazy loading, code splitting, reserved space for images, less JS. Check with Lighthouse.",
+"Run a bundle analyzer first, then: dynamic imports for heavy components, tree-shaking, replace heavy libraries (moment with date-fns), remove unused packages, import only the functions you need, compress images."
+],null,null,[
+"list: ordered, mutable. tuple: ordered, immutable, hashable (can be a dict key). set: unordered unique items, fast membership checks. dict: key-value, fast lookup by key, keeps insertion order.",
+"Mutable objects can change in place (list, dict, set). Immutable ones cannot (int, str, tuple). It matters for function arguments, dict keys, and bugs when two names point to the same list.",
+"*args collects extra positional arguments as a tuple; **kwargs collects extra keyword arguments as a dict. Used for flexible functions and wrappers like decorators.",
+"try / except / else / finally. Catch specific exceptions, not a bare except. Raise custom exceptions (class MyError(Exception)) for business errors. finally always runs (cleanup). In FastAPI convert to HTTPException.",
+"Short syntax to build lists: [x*2 for x in nums if x > 0]. Also works for dicts and sets. Faster and more readable than loops for simple cases; avoid when the logic gets complex.",
+"A function that wraps another function to add behavior without changing its code (logging, auth, timing, caching). @decorator is shorthand for func = decorator(func). Use functools.wraps to keep the name. FastAPI route decorators are an example.",
+"A generator uses yield to produce values one at a time lazily, saving memory for large data. An iterator has __iter__ and __next__. Every generator is an iterator. Example: reading a huge file line by line.",
+"The with statement guarantees setup and cleanup (files, DB connections, locks). Implemented with __enter__ / __exit__ or @contextmanager. Example: with open('f') as f.",
+"def f(x, items=[]) shares the same list across calls, because defaults are created once. Fix: use items=None and create the list inside the function.",
+"Classes group data and behavior. Inheritance reuses parent behavior, super() calls the parent. Dunder methods customize objects: __init__, __str__, __repr__, __len__, __eq__. Prefer composition over deep inheritance.",
+"The GIL lets only one thread run Python bytecode at a time, so threads do not speed up CPU-bound work. Use multiprocessing for CPU tasks, threading or asyncio for I/O-bound tasks (API calls, DB). asyncio is single-thread cooperative concurrency.",
+"A blocking call (time.sleep, requests, heavy CPU) inside async def blocks the event loop, so every other request waits. Fix: use async libraries (httpx, async DB driver), or a plain def endpoint (FastAPI runs it in a thread pool), or run_in_executor.",
+"Python uses reference counting plus a garbage collector for cycles. Memory issues come from large lists, global caches and circular references. Use generators, __slots__, and tracemalloc to find leaks.",
+"Type hints (def f(x: int) -> str) document and check types with tools like mypy; they are not enforced at runtime. FastAPI and Pydantic use them for validation. pytest: simple test functions, fixtures, parametrize, monkeypatch for mocking.",
+"Palindrome: s == s[::-1]. Anagram: sorted(a) == sorted(b) or Counter(a) == Counter(b). Two-sum: loop with a dict seen; if target - n is in seen return the indexes, else seen[n] = i (O(n)). Practice saying the time complexity too."
+],[
+"REST: resources as URLs, HTTP methods (GET read, POST create, PUT/PATCH update, DELETE), stateless. Status codes: 200 ok, 201 created, 204 no content, 400 bad request, 401 unauthenticated, 403 forbidden, 404 not found, 409 conflict, 422 validation error, 500 server error.",
+"@app.get('/items/{id}'), @app.post('/items') with a Pydantic model as the body, response_model to shape output, HTTPException(404) for missing data, Depends(get_db) for the DB session.",
+"Pydantic validates and parses data using type hints (BaseModel). FastAPI uses it for request bodies, response models and auto docs. Invalid input returns 422 automatically. Supports custom validators and Field constraints.",
+"async def runs on the event loop: use it with async libraries (await). def runs in a thread pool, so blocking code is safe there. Using blocking code in async def blocks everything.",
+"Depends() declares reusable dependencies (DB session, current user, config) that FastAPI creates per request and injects into endpoints. It makes code testable (override dependencies) and keeps auth logic in one place.",
+"Middleware runs for every request and response (logging, timing, headers). CORS middleware adds headers so a browser app on another origin (your Next.js app) can call the API; configure allowed origins, never use * with credentials.",
+"Login: server verifies the password and issues a short-lived access token (JWT, 15-30 min) and a long-lived refresh token. Client sends the access token in the Authorization: Bearer header. When it expires, the refresh token gets a new one. JWT = header.payload.signature; the signature stops tampering, but the payload is only encoded, not encrypted.",
+"Django ORM maps models to tables; queries use lazy QuerySets. Migrations (makemigrations, migrate) track schema changes. Common tools: filter, annotate, select_related, transaction.atomic.",
+"FastAPI: fast, async, automatic validation and docs, great for APIs and AI services. Django: batteries included (ORM, admin, auth), best for full apps and admin-heavy products. Flask: minimal and flexible, you pick every piece. Choose by project needs.",
+"N+1: one query fetches N rows, then one extra query per row for related data. Fix in Django with select_related (joins, foreign keys) or prefetch_related (separate query, many-to-many or reverse). Detect with Django Debug Toolbar or query logs.",
+"Limit requests per user or IP in a time window. Implement at a gateway (API Gateway, Nginx) or with Redis counters / slowapi. Return 429 with Retry-After. Protects from abuse and cost spikes (important for LLM endpoints).",
+"Idempotency means repeating the same request has the same effect. For payments the client sends an Idempotency-Key; the server stores the key and result and returns the saved result on a retry instead of charging twice. Also needed for webhook retries.",
+"A stolen access token works until it expires, so keep expiry short, use HTTPS, store the refresh token in an httpOnly secure cookie, rotate refresh tokens, and keep a revoke list. Logout = delete tokens on the client and revoke the refresh token on the server.",
+"BackgroundTasks runs small jobs after the response is sent (emails, logs). For heavy or reliable jobs use a queue: Celery with Redis or RabbitMQ, with retries and monitoring.",
+"Custom exception classes plus exception handlers return a consistent JSON error format (code, message). Log with context (request id, user id), use structured logs, never expose stack traces to clients. Monitor with CloudWatch or similar."
+]];
+var LN={b:"Basic",m:"Mid",s:"Senior"},S={},filt="all";
+try{S=JSON.parse(localStorage.getItem("prep-checks")||"{}")||{}}catch(e){S={}}
+function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}}
+var list=document.getElementById("list");
+D.forEach(function(sec,si){
+  var d=document.createElement("details");if(si===0)d.open=true;
+  var sm=document.createElement("summary");
+  sm.innerHTML='<span class="t"></span><span class="c"></span><span class="mini"><i></i></span>';
+  sm.querySelector(".t").textContent=sec[0];d.appendChild(sm);
+  var ul=document.createElement("ul");
+  sec[1].forEach(function(it,ii){
+    var p=it.split("|"),k=si+":"+ii;
+    var li=document.createElement("li");li.dataset.l=p[0];li.dataset.k=k;
+    var lb=document.createElement("label");
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!S[k];
+    cb.addEventListener("change",function(){if(cb.checked)S[k]=1;else delete S[k];save();update()});
+    var x=document.createElement("span");x.className="x";x.textContent=p[1];
+    var lv=document.createElement("span");lv.className="lv "+p[0];lv.textContent=LN[p[0]];
+    lb.appendChild(cb);lb.appendChild(x);lb.appendChild(lv);li.appendChild(lb);ul.appendChild(li);
+    var a=(A[si]||[])[ii];
+    if(a){var bt=document.createElement("button");bt.className="ab";bt.textContent="Show answer";var av=document.createElement("div");av.className="ans hide";av.textContent=a;bt.addEventListener("click",function(){var h=av.classList.toggle("hide");bt.textContent=h?"Show answer":"Hide answer"});li.appendChild(bt);li.appendChild(av)}
+  });
+  d.appendChild(ul);list.appendChild(d);
+});
+function update(){
+  var tot=0,done=0;
+  Array.prototype.forEach.call(list.children,function(d){
+    var n=0,c=0,lis=d.querySelectorAll("li");
+    Array.prototype.forEach.call(lis,function(li){
+      var show=filt==="all"||li.dataset.l===filt;
+      li.classList.toggle("hide",!show);
+      if(show){n++;if(li.querySelector("input").checked)c++}
+    });
+    d.classList.toggle("hide",n===0);
+    d.querySelector(".c").textContent=c+" / "+n;
+    d.querySelector(".mini i").style.width=(n?c/n*100:0)+"%";
+    tot+=n;done+=c;
+  });
+  document.getElementById("all").style.width=(tot?done/tot*100:0)+"%";
+  document.getElementById("pct").textContent=done+" / "+tot;
+}
+document.getElementById("filters").addEventListener("click",function(e){
+  var f=e.target.getAttribute("data-f");if(!f)return;
+  filt=f;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.setAttribute("aria-pressed",b===e.target?"true":"false")});
+  update();
+});
+var rs=document.getElementById("reset"),armed=false;
+rs.addEventListener("click",function(){
+  if(!armed){armed=true;rs.textContent="Tap again to clear all ticks";setTimeout(function(){armed=false;rs.textContent="Reset all"},4000);return}
+  S={};save();armed=false;rs.textContent="Reset all";
+  Array.prototype.forEach.call(document.querySelectorAll("li input"),function(c){c.checked=false});
+  update();
+});
+update();
+</script>
+</body>
+</html>
