@@ -73,6 +73,8 @@ li input:checked+.x{color:var(--muted);text-decoration:line-through}
 </div>
 <div id="list"></div>
 <div class="adds"><input id="ns" placeholder="Pudhu section name (e.g. Docker, Redis)" aria-label="New section name"><button id="nsb">Add section</button></div>
+<div class="adds"><button id="bk">Backup</button><button id="rb">Restore</button><button id="gs" class="hide">Sign in with Google</button><span id="bm" style="color:var(--muted);font-size:14px;align-self:center"></span></div>
+<textarea id="bta" class="ed hide" style="margin-top:8px" aria-label="Backup data"></textarea>
 <p class="note">Answer theriyalana honest ah sollunga: "Idhula hands-on illa, aana concept ippadi nu purinjukitten." Resume la irukkardha mattum prepare pannunga.</p>
 </div>
 <script>
@@ -176,11 +178,11 @@ var A=[[
 var LN={b:"Basic",m:"Mid",s:"Senior"},S={},filt="all";
 try{S=JSON.parse(localStorage.getItem("prep-checks")||"{}")||{}}catch(e){S={}}
 var E={};try{E=JSON.parse(localStorage.getItem("prep-answers")||"{}")||{}}catch(e){E={}}
-function saveE(){try{localStorage.setItem("prep-answers",JSON.stringify(E))}catch(e){}}
+function saveE(){try{localStorage.setItem("prep-answers",JSON.stringify(E))}catch(e){}push()}
 var C={};try{C=JSON.parse(localStorage.getItem("prep-custom")||"{}")||{}}catch(e){C={}}
-function saveC(){try{localStorage.setItem("prep-custom",JSON.stringify(C))}catch(e){}}
+function saveC(){try{localStorage.setItem("prep-custom",JSON.stringify(C))}catch(e){}push()}
 var CS=[];try{CS=JSON.parse(localStorage.getItem("prep-sections")||"[]")||[]}catch(e){CS=[]}
-function saveCS(){try{localStorage.setItem("prep-sections",JSON.stringify(CS))}catch(e){}}
+function saveCS(){try{localStorage.setItem("prep-sections",JSON.stringify(CS))}catch(e){}push()}
 function ALL(){return D.map(function(s,i){return [s[0],s[1],i]}).concat(CS.map(function(s){return [s.t,[],"s_"+s.id]}))}
 function mk(t){var b=document.createElement("button");b.textContent=t;b.className="ab sm";return b}
 var TK={"**":["mark",""],"!!":["b",""],"++":["u",""],"@@":["em",""],"~~":["s",""],"%%":["span","gr"],"^^":["span","rd"]};
@@ -189,7 +191,7 @@ function fmt(el,txt){el.textContent="";txt.split("\n").forEach(function(ln){ln=l
   if(/^(function |Example: function|const |let |@app|def |class )/.test(ln)){var c=document.createElement("div");c.className="cd";c.textContent=ln.replace(/^Example:\s*/,"");el.appendChild(c);return}
   var parts=ln.charAt(0)==="-"?[ln.replace(/^-\s*/,"")]:ln.replace(/\.\s+(?=[A-Z])/g,".\u0001").split("\u0001");
   parts.forEach(function(p){p=p.trim();if(!p)return;var b=document.createElement("div");b.className="bp";var mt=p.match(/^([^:*]{2,40}):\s+(.*)$/);if(mt){var g=document.createElement("strong");g.textContent=mt[1]+":";b.appendChild(g);b.appendChild(document.createTextNode(" "));inl(b,mt[2])}else inl(b,p);el.appendChild(b)})})}
-function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}push()}
 var list=document.getElementById("list");
 function render(){
 var op={},first=!list.children.length;
@@ -239,6 +241,10 @@ render();
 var ns=document.getElementById("ns");
 function addS(){var t=ns.value.trim();if(!t)return;CS.push({id:Date.now().toString(36),t:t});saveCS();ns.value="";render();update();var ds=list.querySelectorAll("details");if(ds.length){var l=ds[ds.length-1];l.open=true;l.scrollIntoView()}}
 document.getElementById("nsb").addEventListener("click",addS);ns.addEventListener("keydown",function(e){if(e.key==="Enter")addS()});
+var bkb=document.getElementById("bk"),rsb=document.getElementById("rb"),bta=document.getElementById("bta"),bmsg=document.getElementById("bm");
+bkb.addEventListener("click",function(){bta.value=JSON.stringify({S:S,E:E,C:C,CS:CS});bta.classList.remove("hide");bta.select();bmsg.textContent="Indha text muzhusaiyum copy pannitu notes app la save pannunga.";try{navigator.clipboard.writeText(bta.value).then(function(){bmsg.textContent="Copy aagiduchu. Notes app la paste pannitu vechukonga."},function(){})}catch(e){}});
+rsb.addEventListener("click",function(){if(bta.classList.contains("hide")||!bta.value.trim()){bta.value="";bta.classList.remove("hide");bta.focus();bmsg.textContent="Backup text ah inga paste pannitu, thirumba Restore tap pannunga.";return}
+  try{var d=JSON.parse(bta.value);if(!d||typeof d!=="object"||Array.isArray(d))throw 0;S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();bta.value="";bta.classList.add("hide");render();update();bmsg.textContent="Restore aagiduchu."}catch(e){bmsg.textContent="Idhu sariyaana backup text illa. Muzhu text ah paste pannunga."}});
 function update(){
   var tot=0,done=0;
   Array.prototype.forEach.call(list.children,function(d){
@@ -270,6 +276,43 @@ rs.addEventListener("click",function(){
   update();
 });
 update();
+var ready=false,ref=null,pt=null;
+function push(){if(!ref||!ready)return;clearTimeout(pt);pt=setTimeout(function(){try{ref.set({json:JSON.stringify({S:S,E:E,C:C,CS:CS})}).catch(function(){})}catch(e){}},800)}
+(async function(){
+  try{
+    var db=await claude.use("db"),us=await claude.use("user");
+    if(!db||!us)return;
+    var id=await us.id();
+    ref=db.doc("data/users/"+id+"/prep");
+    var snap=await ref.get();
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){ref=null;return}
+    if(snap.exists){var d=JSON.parse(snap.data().json);S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();render();update()}
+    ready=true;
+    if(!snap.exists)push();
+    document.getElementById("bm").textContent="Account sync on: ungaloda edits Claude account la save aagudhu.";
+  }catch(e){}
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+var cfg={apiKey:"AIzaSyC0WsBpWZqPSJumMU611Ly7Xpo2gONoJ-c",authDomain:"naal-planner-e5c5b.firebaseapp.com",projectId:"naal-planner-e5c5b",storageBucket:"naal-planner-e5c5b.firebasestorage.app",messagingSenderId:"427965946935",appId:"1:427965946935:web:9e943458ff0adb0fc833b2"};
+var app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
+var gs=document.getElementById("gs"),bm=document.getElementById("bm");
+gs.addEventListener("click",async function(){try{if(auth.currentUser){await signOut(auth)}else{await signInWithPopup(auth,new GoogleAuthProvider())}}catch(e){bm.textContent="Sign in aagala ("+(e.code||"error")+")"}});
+onAuthStateChanged(auth,async function(u){
+  ref=null;ready=false;gs.classList.remove("hide");
+  if(!u){gs.textContent="Sign in with Google (sync)";return}
+  gs.textContent="Sign out";
+  try{
+    var dref=doc(fs,"interviewPrep",u.uid),snap=await getDoc(dref);
+    if(snap.exists()){var d=JSON.parse(snap.data().json);S=d.S||{};E=d.E||{};C=d.C||{};CS=Array.isArray(d.CS)?d.CS:[];save();saveE();saveC();saveCS();render();update()}
+    ref={set:function(o){return setDoc(dref,o)}};ready=true;
+    if(!snap.exists())push();
+    bm.textContent="Sync on: "+(u.email||"")+". Ungaloda edits Google account la save aagudhu.";
+  }catch(e){bm.textContent="Sync error ("+(e.code||"unknown")+"). Edits indha browser la mattum save aagum."}
+});
 </script>
 </body>
 </html>
