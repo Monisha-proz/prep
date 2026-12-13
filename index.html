@@ -44,6 +44,7 @@ li input:checked+.x{color:var(--muted);text-decoration:line-through}
 .lv{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;flex:none;margin-top:2px}
 .lv.b{background:var(--bf);color:var(--b)}.lv.m{background:var(--mf);color:var(--m)}.lv.s{background:var(--sf);color:var(--s)}
 .ab{margin:0 0 6px 40px;padding:3px 10px;font-size:13px}.ans{margin:0 6px 8px 40px;padding:10px 12px;background:var(--bg);border-left:3px solid var(--accent);border-radius:6px;font-size:15px;white-space:pre-line}
+.ans .sm{margin:8px 6px 0 0}.ed{width:100%;min-height:120px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .hide{display:none}
 .note{color:var(--muted);font-size:14px;margin-top:20px}
 </style>
@@ -166,6 +167,9 @@ var A=[[
 ]];
 var LN={b:"Basic",m:"Mid",s:"Senior"},S={},filt="all";
 try{S=JSON.parse(localStorage.getItem("prep-checks")||"{}")||{}}catch(e){S={}}
+var E={};try{E=JSON.parse(localStorage.getItem("prep-answers")||"{}")||{}}catch(e){E={}}
+function saveE(){try{localStorage.setItem("prep-answers",JSON.stringify(E))}catch(e){}}
+function mk(t){var b=document.createElement("button");b.textContent=t;b.className="ab sm";return b}
 function save(){try{localStorage.setItem("prep-checks",JSON.stringify(S))}catch(e){}}
 var list=document.getElementById("list");
 D.forEach(function(sec,si){
@@ -183,8 +187,17 @@ D.forEach(function(sec,si){
     var x=document.createElement("span");x.className="x";x.textContent=p[1];
     var lv=document.createElement("span");lv.className="lv "+p[0];lv.textContent=LN[p[0]];
     lb.appendChild(cb);lb.appendChild(x);lb.appendChild(lv);li.appendChild(lb);ul.appendChild(li);
-    var a=(A[si]||[])[ii];
-    if(a){var bt=document.createElement("button");bt.className="ab";bt.textContent="Show answer";var av=document.createElement("div");av.className="ans hide";av.textContent=a;bt.addEventListener("click",function(){var h=av.classList.toggle("hide");bt.textContent=h?"Show answer":"Hide answer"});li.appendChild(bt);li.appendChild(av)}
+    var def=(A[si]||[])[ii]||"",bt=document.createElement("button"),box=document.createElement("div"),vw=document.createElement("div"),ta=document.createElement("textarea"),ctl=document.createElement("div");
+    bt.className="ab";box.className="ans hide";ta.className="ed hide";
+    var eb=mk("Edit"),sv=mk("Save"),rd=mk("Reset to default");sv.classList.add("hide");
+    function cur(){return E[k]!==undefined?E[k]:def}
+    function lab(){bt.textContent=box.classList.contains("hide")?(cur()?"Show answer":"Add answer"):"Hide answer"}
+    function paint(){vw.textContent=cur()||"Answer innum illa. Edit pannitu ungaloda answer ezhudhunga.";vw.classList.remove("hide");ta.classList.add("hide");sv.classList.add("hide");eb.textContent="Edit";lab()}
+    eb.addEventListener("click",function(){if(!ta.classList.contains("hide")){paint()}else{ta.value=cur();ta.classList.remove("hide");vw.classList.add("hide");sv.classList.remove("hide");eb.textContent="Cancel"}});
+    sv.addEventListener("click",function(){var v=ta.value.trim();if(v===def)delete E[k];else E[k]=v;saveE();paint()});
+    rd.addEventListener("click",function(){delete E[k];saveE();paint()});
+    bt.addEventListener("click",function(){box.classList.toggle("hide");lab()});
+    ctl.appendChild(eb);ctl.appendChild(sv);ctl.appendChild(rd);box.appendChild(vw);box.appendChild(ta);box.appendChild(ctl);li.appendChild(bt);li.appendChild(box);paint();
   });
   d.appendChild(ul);list.appendChild(d);
 });
