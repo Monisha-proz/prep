@@ -4,6 +4,33 @@ import { db, setSession, clearSession } from "./_lib.js";
 
 const hash = promisify(scrypt);
 
+// Tables illana create pannum, irundha edhuvum pannaadhu
+let ready;
+function ensureTables() {
+  ready ??= db
+    .batch(
+      [
+        `CREATE TABLE IF NOT EXISTS users (
+          id INTEGER PRIMARY KEY,
+          username TEXT NOT NULL UNIQUE,
+          pass TEXT NOT NULL
+        )`,
+        `CREATE TABLE IF NOT EXISTS progress (
+          user_id INTEGER PRIMARY KEY REFERENCES users(id),
+          data TEXT NOT NULL,
+          version INTEGER NOT NULL,
+          updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )`,
+      ],
+      "write"
+    )
+    .catch((e) => {
+      ready = undefined;
+      throw e;
+    });
+  return ready;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const { action, username, password, code } = req.body || {};
@@ -18,6 +45,8 @@ export default async function handler(req, res) {
   const name = username.trim().toLowerCase();
   if (!name || name.length > 50 || password.length > 200)
     return res.status(400).json({ error: "Username / password sari illa" });
+
+  await ensureTables();
 
   if (action === "signup") {
     if (!process.env.SIGNUP_CODE || code !== process.env.SIGNUP_CODE)
