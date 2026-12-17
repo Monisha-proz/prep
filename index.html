@@ -5,11 +5,148 @@
 <title>Interview Prep Checklist</title>
 <meta name="theme-color" content="#2f5bd8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bd8'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#14213d;--muted:#5b6478;--line:#dde2ec;--accent:#2f5bd8;--b:#1d8a6a;--m:#b87400;--s:#7a3fc2;--bf:#e2f4ee;--mf:#fbf0d9;--sf:#efe6fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--surface:#18203a;--ink:#e8ecf7;--muted:#98a2bd;--line:#2a3558;--accent:#7b9bff;--b:#4fd0a5;--m:#f0b84a;--s:#c39bff;--bf:#14352c;--mf:#3a2e12;--sf:#2c2147;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--surface:#18203a;--ink:#e8ecf7;--muted:#98a2bd;--line:#2a3558;--accent:#7b9bff;--b:#4fd0a5;--m:#f0b84a;--s:#c39bff;--bf:#14352c;--mf:#3a2e12;--sf:#2c2147;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 clamp(26px,6vw,36px)/1.15 'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.pct{font-weight:600;min-width:84px;text-align:right}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1}
+summary .c{color:var(--muted);font-weight:500;font-size:14px}
+summary .mini{width:56px;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+summary .mini i{display:block;height:100%;background:var(--b);width:0}
+details[open] summary{border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:6px 8px 8px}
+li label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}
+li label:hover{background:var(--bg)}
+li input{margin-top:1px;width:22px;height:22px;accent-color:var(--accent);flex:none;cursor:pointer}
+li .x{flex:1}
+li input:checked+.x{color:var(--muted);text-decoration:line-through}
+.lv{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;flex:none;margin-top:2px}
+.lv.b{background:var(--bf);color:var(--b)}.lv.m{background:var(--mf);color:var(--m)}.lv.s{background:var(--sf);color:var(--s)}
+.ab{margin:0 0 6px 40px;padding:3px 10px;font-size:13px}.ans{margin:0 6px 8px 40px;padding:10px 12px;background:var(--bg);border-left:3px solid var(--accent);border-radius:6px;font-size:15px}
+.bp{position:relative;padding-left:16px;margin:4px 0}.bp::before{content:"\2022";position:absolute;left:3px;color:var(--accent)}
+.bp strong{color:var(--accent)}mark{background:var(--mf);color:inherit;font-weight:600;padding:0 3px;border-radius:3px}
+.gr{background:var(--bf);color:var(--b);font-weight:600;padding:0 3px;border-radius:3px}.rd{color:#e5484d;font-weight:600}
+.ans code{font-family:ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px}
+.cd{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;overflow-x:auto;white-space:pre}
+.adds{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.adds.hide{display:none}.adds input{flex:1;min-width:180px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.addq{display:flex;gap:6px;padding:4px 8px 10px;flex-wrap:wrap}.addq input,.addq select,.addq textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}.addq input{flex:1;min-width:160px}.addq textarea{flex:1 1 100%;min-height:80px}
+.ans .sm{margin:8px 6px 0 0}.ed{width:100%;min-height:120px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.hide{display:none}
+.note{color:var(--muted);font-size:14px;margin-top:20px}
+
+button{transition:background .15s,border-color .15s,transform .05s}button:hover{border-color:var(--accent)}button:active{transform:scale(.97)}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#2f5bd8,#7a3fc2);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 12px 30px -14px rgba(47,91,216,.6)}
+.hero h1{margin:0 0 4px;color:#fff}.hero .sub{color:rgba(255,255,255,.88);margin:0 0 12px;font-size:14px}
+.stats{display:flex;gap:6px;flex-wrap:wrap}.st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
+.ring span{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(40,40,140,.85);font:700 18px 'Bricolage Grotesque',Figtree,sans-serif;color:#fff}
+.search{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);margin-top:10px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+details{box-shadow:0 1px 2px rgba(20,33,61,.05);transition:box-shadow .2s,border-color .2s}
+details:hover{box-shadow:0 8px 20px -12px rgba(20,33,61,.35)}
+details.done{border-color:var(--b)}details.done .t::after{content:" \2713";color:var(--b)}
+summary::after{content:"\203A";font-size:24px;line-height:1;color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+li{border-left:3px solid transparent;border-radius:8px;margin:2px 0}
+li[data-l="b"]:hover{border-left-color:var(--b)}li[data-l="m"]:hover{border-left-color:var(--m)}li[data-l="s"]:hover{border-left-color:var(--s)}
+.ans{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+li .x{min-width:0}.cd{max-width:100%}.ans{overflow-x:auto}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;background:var(--accent);color:#fff;border:0;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);z-index:9}
+@media (max-width:600px){
+  .wrap{padding:12px 12px 88px}
+  .hero{gap:12px;border-radius:16px;align-items:flex-start}
+  .hero h1{font-size:22px}.hero .sub{font-size:13px}
+  .ring{width:60px;height:60px}.ring span{width:46px;height:46px;font-size:14px}
+  .top{padding:8px 0 10px;margin-bottom:10px}
+  .search{padding:12px 14px;min-height:46px}
+  #filters button{flex:1;min-height:42px}
+  .tools button{flex:1 1 40%;min-height:42px}
+  summary{padding:14px 12px;min-height:52px}
+  summary .mini{width:40px}
+  li label{padding:12px 6px}
+  .lv{font-size:11px;padding:2px 7px}
+  .ab{margin-left:38px;min-height:36px;padding:6px 12px}
+  .ans{margin:0 4px 10px 38px;padding:10px}
+  .ans .sm{min-height:36px;margin:8px 6px 0 0}
+  .ed{min-height:160px}
+  .addq{flex-direction:column;padding:8px 10px 12px}
+  .addq input,.addq select,.addq textarea,.addq button{width:100%;flex:none;min-height:44px}
+  .addq textarea{min-height:100px}
+  .adds{flex-direction:column}.adds input,.adds button{width:100%;min-height:44px}
+}
+@media (min-width:601px){.fab{right:max(16px,calc(50vw - 380px))}}
+
+.ans .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ans .acts button{margin:0;padding:8px 14px;font-weight:600;font-size:14px}
+.b-edit{border-color:var(--accent);color:var(--accent)}
+.b-save{background:#1d8a6a;border-color:#1d8a6a;color:#fff}
+.b-cancel{border-color:var(--muted);color:var(--muted)}
+.b-ghost{border-style:dashed;color:var(--muted);margin-left:auto!important}
+.b-del{border-color:#e5484d;color:#e5484d}
+.ans .acts .hide{display:none}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.fbar.hide{display:none}
+.fl{flex:1 1 100%;font-size:12px;color:var(--muted)}
+.ans .fmt{margin:0;padding:6px 10px;font-size:13px;border-radius:8px;min-height:36px}
+.f-highlight{background:var(--mf)}.f-bold{font-weight:800}.f-underline{text-decoration:underline}.f-italic{font-style:italic}.f-strike{text-decoration:line-through}
+.f-green{background:var(--bf);color:var(--b)}.f-red{color:#e5484d;border-color:#e5484d}.f-code{font-family:ui-monospace,Menlo,monospace}
+@media (max-width:600px){.ans .acts button{min-height:42px}.b-ghost{margin-left:0!important}}
+.rb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px 40px}.rb .ab{margin:0}
+.tgcs{display:flex;flex-wrap:wrap;gap:6px}
+.tgc{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+#tfilters button{display:inline-flex;align-items:center;gap:6px}
+#tfilters button[data-tf="all"] .dot,#tfilters button[data-tf="none"] .dot{display:none}
+.tfh{font-size:14px;font-weight:600;color:var(--muted);align-self:center;margin-right:2px}.tfn{font-size:14px;color:var(--muted);align-self:center}
+.tnew{flex:1 1 150px;min-width:0;font:inherit;padding:6px 14px;border:1px dashed var(--muted);border-radius:999px;background:var(--surface);color:var(--ink)}
+.tsh{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}.tsh.hide{display:none}
+.tsb{position:absolute;inset:0;background:rgba(10,15,30,.5)}
+.tsp{position:relative;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px -12px rgba(0,0,0,.4)}
+.tsq{font-weight:600;margin:0 0 2px}.tss{color:var(--muted);font-size:14px;margin:0 0 12px}
+.tr{display:flex;width:100%;align-items:center;gap:10px;padding:10px 14px;margin:0 0 6px;border-radius:12px;text-align:left;min-height:48px}
+.tr .n{flex:1}.tr .ck{opacity:0;font-weight:700}
+.tr[aria-pressed="true"]{background:var(--sf);color:var(--ink);border-color:var(--s)}.tr[aria-pressed="true"] .ck{opacity:1;color:var(--s)}
+.tsh-empty{color:var(--muted);font-size:14px;margin:0 0 8px}
+.tsn{display:flex;gap:6px;margin:10px 0 12px}.tsn input{flex:1;min-width:0;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}.tsn button{border-radius:12px}
+.tsd{width:100%;min-height:46px;font-weight:600;border-radius:12px}
+@media (min-width:601px){.tsh{align-items:center}.tsp{border-radius:18px}}
+@media (max-width:600px){.rb{margin-left:38px}#tfilters button{min-height:40px}}
+.sep{width:1px;background:var(--line);margin:0 4px;align-self:stretch}
+.mm{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.mm.hide{display:none}
+.addq.hide{display:none}.srow{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 10px}.srow .ab{margin:0}
+.empty button{margin-left:6px}#nst{margin-top:14px}
+@media (max-width:600px){.mm button{flex:1 1 40%;min-height:42px}.srow button,#nst{min-height:42px}.sep{display:none}}
+.ted{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.ted input[type=text]{flex:1 1 140px;min-width:0;font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.ted input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+#tfilters .sw{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid transparent}
+#tfilters .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}
+
 #list li{cursor:pointer}#list .ans{cursor:auto}
-#list li input{width:22px;height:22px;margin-top:1px}
 #list li>label::after{content:"\203A";font-size:20px;line-height:1.1;color:var(--muted);transition:transform .2s}
 #list li:has(>.ans:not(.hide))>label::after{transform:rotate(90deg)}
 #list li:not(:has(>.ans:not(.hide)))>.rb>.ab:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
@@ -29,7 +166,64 @@
 #bk button{min-height:44px}#bk button:disabled{opacity:.5;cursor:not-allowed}
 #bmsg{display:flex;gap:10px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--bf);color:var(--b);font-weight:600}
 #bmsg.hide{display:none}
+#cf{margin:0 0 8px}.cloud{margin-bottom:8px}.cloud .sub{margin:0;font-size:14px}
 </style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>Interview prep checklist</h1>
+    <p class="sub">Ovvonnaiyum vaaya sollitu 2 min la explain panna mudinjaa mattum tick pannunga. Progress inga save aagum.</p>
+    <div class="stats"><span class="st" id="stb"></span><span class="st" id="stm"></span><span class="st" id="sts"></span></div>
+  </div>
+  <div class="ring" id="ring"><span id="rp">0%</span></div>
+</header>
+<form class="adds hide" id="cf">
+  <input id="cu" placeholder="Username" autocomplete="username" aria-label="Username" required>
+  <input id="cp" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+  <input id="cc" placeholder="Signup code (first time mattum)" aria-label="Signup code">
+  <button type="submit">Login</button><button type="button" id="cs">Signup</button>
+</form>
+<div class="row cloud"><span id="cm" class="sub" role="status"></span><button type="button" id="co" class="hide">Logout</button></div>
+<div class="top">
+  <div class="row"><div class="bar"><i id="all"></i></div><div class="pct" id="pct">0 / 0</div></div>
+  <input class="search" id="q" type="search" placeholder="Search questions..." aria-label="Search questions">
+</div>
+<div class="filters" id="filters" style="margin:0 0 8px">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="b" aria-pressed="false">Basic</button>
+  <button data-f="m" aria-pressed="false">Mid</button>
+  <button data-f="s" aria-pressed="false">Senior</button>
+  <span class="sep"></span>
+  <button data-s="p" aria-pressed="false">Pending</button>
+  <button data-s="d" aria-pressed="false">Done</button>
+  <span class="sep"></span>
+  <button data-s="a" id="fa" aria-pressed="false">Answer iruku</button>
+  <button data-s="n" id="fn" aria-pressed="false">Answer illa</button>
+</div>
+<div class="filters" id="tfilters" style="margin:0 0 8px" aria-label="Tag filter"></div>
+<div class="tools"><button id="bulk">+ Bulk add</button><button id="exa">Expand all</button><button id="cla">Collapse all</button><button id="clr" class="hide">Clear filters</button><button id="more" aria-expanded="false" aria-controls="mm">More &#8943;</button></div>
+<div class="mm hide" id="mm"><button id="theme">Dark / Light</button><button id="exp">Export backup</button><button id="imp">Import backup</button><button id="reset" class="b-del">Reset all ticks</button><input type="file" id="impf" accept="application/json" class="hide"></div>
+<div class="empty hide" id="empty">Match aagura question illa. <button id="clr2">Clear filters</button></div>
+<div id="bmsg" class="hide" role="status"><span id="bmt"></span><button type="button" id="bmu">Undo</button></div>
+<div id="list"></div>
+<button id="nst">+ Add section</button>
+<div class="adds hide" id="nsw"><input id="ns" placeholder="Pudhu section name (e.g. Docker, Redis)" aria-label="New section name"><button id="nsb">Add section</button></div>
+<p class="note">Answer theriyalana honest ah sollunga: "Idhula hands-on illa, aana concept ippadi nu purinjukitten." Resume la irukkardha mattum prepare pannunga.</p>
+<p class="note">Login pannina data cloud la save aagum, ella device layum varum. Login pannalana indha browser la mattum save aagum.</p>
+</div>
+
+<div class="tsh hide" id="tsh" role="dialog" aria-modal="true" aria-labelledby="tshq">
+  <div class="tsb" id="tsb"></div>
+  <div class="tsp">
+    <p class="tsq" id="tshq"></p>
+    <p class="tss">Tap pannina tag add / remove aagum.</p>
+    <div id="tshl"></div>
+    <div class="tsn"><input id="tshi" placeholder="Pudhu tag name, Enter adinga" aria-label="New tag name"><button id="tsha">Add</button></div>
+    <button class="tsd b-save" id="tshd">Done</button>
+  </div>
+</div>
 
 <dialog id="bk" aria-labelledby="bkh">
   <h2 id="bkh">Bulk add questions</h2>
@@ -47,131 +241,457 @@ Illana line ku oru question mattum podalam."></textarea>
   <p class="note" id="bkp" role="status" style="margin:8px 0 0"></p>
   <div class="bt"><button type="button" id="bkx">Cancel</button><button type="button" id="bka" class="b-save">Add</button></div>
 </dialog>
+<button class="fab hide" id="up" aria-label="Back to top">&uarr;</button>
 
 <script>
-/* ===== 1. UI: answer indicator, row click, bulk add, formatting ===== */
-(function(){
-  function $(i){return document.getElementById(i)}
-  function each(a,f){Array.prototype.forEach.call(a,f)}
-  function btn(t,p){var b=document.createElement("button");b.type="button";b.textContent=t;p.appendChild(b);return b}
+function $(i){return document.getElementById(i)}
+function each(a,f){Array.prototype.forEach.call(a,f)}
+var D=[
+["JavaScript",["b|var / let / const, hoisting","b|== vs ===","b|map, filter, reduce, forEach","b|Arrow vs normal function","b|Spread, rest, destructuring","m|Closures with a real use case","m|Promise, async/await, error handling","m|this, call / apply / bind","m|Prototype and inheritance","m|Shallow vs deep copy","m|Write debounce and throttle","s|Event loop: microtask vs macrotask output questions","s|Memory leaks and garbage collection","s|Promise.all vs allSettled vs race","s|XSS, CSRF, CORS","s|Browser rendering: reflow vs repaint"]],
+["React",["b|Virtual DOM","b|Props vs state","b|useState, useEffect","b|Keys in lists","b|Controlled vs uncontrolled","m|useEffect dependency array and cleanup","m|useRef, useMemo, useCallback","m|Context vs Redux","m|Custom hooks","m|Lazy loading, Suspense","m|Form validation approach","s|Why and when re-render happens (reconciliation)","s|Performance: profiling, memo, virtualization","s|State management architecture decision","s|Error boundaries","s|Finding a memory leak","s|Testing strategy with Jest: what to mock"]],
+["Next.js, Redux, TanStack Query",["b|Next.js vs React","b|Routing, Link, Image","b|Redux: store, action, reducer","m|SSR vs SSG vs CSR, when to use which","m|Server vs client components","m|TanStack Query: caching, refetch, invalidation","m|Redux vs Context vs TanStack Query","s|Hydration errors","s|Next.js caching layers","s|SEO, Core Web Vitals, Lighthouse","s|Reducing bundle size"]],
+["HTML, CSS, Angular",["b|Semantic HTML","b|Flexbox vs Grid","b|Box model, position","b|Responsive design, media queries","m|Accessibility basics","m|CSS specificity","m|Angular: component, service, module","m|Angular: RxJS basics, change detection"]],
+["Micro-frontend and ERP project",["b|What is micro-frontend","b|Modules you built in the ERP","m|Why you chose micro-frontend","m|Reusable component design","m|Dashboard data flow, 2 min explanation","s|Module Federation and module communication","s|Shared state and shared dependencies","s|What happens if one module fails","s|Large tables: pagination vs virtualization"]],
+["Python",["b|list, tuple, set, dict","b|Mutable vs immutable","b|*args and **kwargs","b|Exception handling","b|List comprehension","m|Decorators","m|Generators and iterators","m|Context managers (with)","m|Mutable default argument problem","m|OOP: inheritance, dunder methods","s|GIL, threading vs multiprocessing vs asyncio","s|Blocking call inside an async endpoint","s|Memory management","s|Type hints and pytest","b|Coding: palindrome, anagram, two-sum"]],
+["FastAPI, Django, Flask",["b|REST principles, HTTP methods, status codes","b|Basic CRUD in FastAPI","b|Pydantic","m|def vs async def","m|Dependency injection","m|Middleware and CORS","m|JWT flow, access vs refresh token","m|Django ORM and migrations","m|FastAPI vs Django vs Flask","s|N+1 problem, select_related / prefetch_related","s|Rate limiting, versioning, pagination","s|Idempotency for payments","s|Token theft, logout, revoke","s|Background tasks and queues (Celery)","s|Error handling and logging design"]],
+["MySQL",["b|INNER vs LEFT JOIN","b|GROUP BY, HAVING","b|Primary, foreign, unique key","b|Second highest salary, find duplicates","m|Indexes: when they help, when they hurt","m|Normalization","m|ACID and transactions","m|Hotel booking schema design","m|EXPLAIN","s|Isolation levels and deadlocks","s|Pessimistic vs optimistic locking","s|Preventing double booking","s|Slow query on a huge table","s|Replication, caching, scaling"]],
+["LLM and RAG",["b|LLM, token, context window","b|Prompt, system prompt, few-shot","b|Embeddings","b|RAG vs fine-tuning","m|RAG pipeline step by step","m|Chunk size and overlap","m|Vector DB and cosine similarity","m|Structured output","m|Controlling hallucination","s|Hybrid search and reranking","s|Debugging a wrong answer","s|Evaluation: test set and metrics","s|Prompt injection, PII, guardrails","s|Cost and latency optimization","s|Streaming and caching"]],
+["LangGraph, LangChain, MCP, Agents",["b|What is LangChain","b|Chain vs agent","b|Tool calling","m|LangChain vs LangGraph","m|State, node, edge","m|Conditional routing","m|MCP: server vs client, tool schema","m|Conversation memory","s|Human-in-the-loop and checkpointer","s|Stopping an infinite agent loop","s|Handling a wrong tool call","s|Payment step failure and retry","s|Testing and evaluating agents","s|Destiin full architecture on a whiteboard"]],
+["AWS and Cloud AI (only if on your resume)",["b|Lambda, S3, EC2 basics","b|What is Bedrock","m|API Gateway + Lambda flow","m|IAM role vs policy","m|CloudWatch logs","m|Bedrock model invocation","m|Bedrock vs Azure AI Foundry","s|Cold start and concurrency","s|Least privilege","s|Secrets management","s|Cost control"]],
+["System design",["m|REST API design","m|Caching basics","m|Monolith vs microservices","s|Hotel booking system: full design","s|AI chatbot for 10k users","s|Payments, webhooks, duplicate payment","s|Fast search with availability","s|Logging, monitoring, alerts"]],
+["Debugging scenarios",["m|API is slow: step by step","m|Page load is slow","s|LLM gives a wrong answer sometimes","s|Memory leak","s|Production issue with no logs"]],
+["Git, testing, tools",["b|Git merge vs rebase, branching","b|Postman, Chrome DevTools","m|Jest: unit tests and mocking","m|What you check in a code review","s|CI/CD basics"]],
+["HR and behavioural",["b|Tell me about yourself (1 min)","b|Why are you changing jobs","b|Salary and notice period","m|Biggest challenge (STAR)","m|How you moved from frontend to AI / full stack","m|MCA while working","s|Biggest technical decision and why","s|Team conflict and deadline pressure","s|Mentoring a junior","s|Where you see yourself in 5 years"]]
+];
+var A=[[
+"var: function-scoped, hoisted (value is undefined), can be redeclared. let: block-scoped, reassignable, in the temporal dead zone before its declaration. const: block-scoped, cannot be reassigned (object contents can still change). Use const by default, let when the value changes, avoid var.",
+"== converts types before comparing (0 == '0' is true). === compares value and type with no conversion. Always use ===.",
+"map returns a new array of transformed items. filter returns items that pass a test. reduce folds the array into one value. forEach just loops and returns nothing. Use map/filter/reduce for data, forEach for side effects.",
+"Arrow functions have no own this, arguments or prototype, and cannot be used with new. They take this from the surrounding scope, so they suit callbacks. Normal functions get this from how they are called.",
+"Spread (...arr, ...obj) expands items, used to copy or merge. Rest (...args) collects the remaining items into an array. Destructuring pulls values out: const {a, b} = obj; const [x, y] = arr.",
+"A closure is a function that remembers variables from the scope where it was created, even after that scope has finished. Uses: private state, debounce timers, memoization, event handlers.\nExample: function counter(){let c=0; return () => ++c}",
+"A Promise represents a value that arrives later (pending, fulfilled, rejected). async/await is syntax over promises that reads like sync code. Handle errors with .catch or try/catch around await. await pauses only that function, not the whole thread.",
+"this depends on how a function is called: object method gives that object, plain call gives undefined (strict mode), new gives the new object. call(thisArg, a, b) and apply(thisArg, [a, b]) call immediately with a chosen this. bind returns a new function with this fixed.",
+"Every object has a hidden link to its prototype. If a property is not found, JS looks up the prototype chain. Classes are syntax over this. Methods on the prototype are shared by all instances, which saves memory.",
+"Shallow copy (spread, Object.assign) copies only the top level, nested objects are still shared. Deep copy duplicates everything: structuredClone(obj) or lodash cloneDeep. JSON.parse(JSON.stringify()) loses functions, dates and undefined.",
+"Debounce: wait until the user stops for N ms, then run once (search box). Throttle: run at most once every N ms (scroll, resize).\nfunction debounce(fn, ms){let t; return (...a) => {clearTimeout(t); t = setTimeout(() => fn(...a), ms)}}",
+"JS is single-threaded. Order: run the call stack, then all microtasks (promise .then, await), then one macrotask (setTimeout, events), then repeat. So promise callbacks always run before setTimeout(0). Output order: sync code, promises, timeouts.",
+"Leaks happen when memory stays referenced: forgotten timers, listeners not removed, closures holding big objects, detached DOM nodes, growing global caches. Find them with the Chrome DevTools Memory tab (heap snapshots). GC frees objects that are no longer reachable (mark and sweep).",
+"Promise.all: waits for all, fails fast if any rejects. allSettled: waits for all and reports each success or failure. race: result of the first one to settle. Use all when everything is required, allSettled when partial failure is ok.",
+"XSS: attacker injects a script into your page. Prevent by escaping output, avoiding dangerouslySetInnerHTML, using a CSP header. CSRF: another site makes the browser send your cookie to your API. Prevent with SameSite cookies and CSRF tokens. CORS: browser rule that blocks cross-origin requests unless the server allows the origin in its headers.",
+"Reflow (layout) recalculates sizes and positions and is expensive. Repaint redraws pixels without changing layout. Changing width/top triggers reflow; changing color triggers repaint; transform and opacity are cheapest. Avoid reading layout properties and writing styles in a loop."
+],[
+"A lightweight JS copy of the real DOM. On a state change React builds a new virtual tree, diffs it with the old one, and updates only the changed real DOM nodes. This makes updates efficient.",
+"Props are inputs passed from the parent and are read-only. State is data owned by the component that can change and triggers a re-render.",
+"useState holds a value and a setter; setting it re-renders. useEffect runs side effects (API calls, subscriptions) after render, controlled by its dependency array.",
+"Keys let React identify which list item changed, moved or was removed. Use a stable unique id. Avoid array index when the list can reorder, because wrong keys cause bugs and wasted renders.",
+"Controlled: the form value lives in React state (value + onChange). Uncontrolled: the DOM holds the value and you read it with a ref. Controlled gives validation and instant control; uncontrolled is simpler for big forms (or use React Hook Form).",
+"[] runs once after the first render. [a, b] runs when a or b changes. No array runs after every render. Return a cleanup function to remove listeners, timers and subscriptions. Missing dependencies cause stale data bugs.",
+"useRef keeps a mutable value or DOM node without causing a re-render. useMemo caches a computed value. useCallback caches a function reference. Use them when a calculation is expensive or when passing props to memoized children (React.memo), not everywhere.",
+"Context suits low-frequency global values (theme, user) but every consumer re-renders when it changes. Redux gives a predictable store, devtools, middleware and selectors for large, frequently changing shared state. Small app: Context. Complex app with many updates: Redux Toolkit.",
+"A function starting with use that reuses stateful logic (it can call other hooks). Examples: useFetch, useDebounce, useLocalStorage. It shares logic, not state, between components.",
+"React.lazy(() => import('./Page')) loads a component only when needed, wrapped in Suspense with a fallback loader. Used for route-level splitting so the first bundle is smaller. Your resume mentions this, so be ready with the exact module where you applied it.",
+"Controlled inputs with onChange, validate on blur or submit, show field-level errors. For big forms use React Hook Form with Yup or Zod. Always validate on the server too.",
+"A component re-renders when its state or props change, its parent re-renders, or its context changes. React compares the new virtual tree with the old one (reconciliation) and commits only the differences. A re-render is not the same as a DOM update.",
+"Measure first with React DevTools Profiler and Lighthouse. Then: React.memo, useMemo/useCallback where proven, code splitting, list virtualization (react-window), debounce inputs, avoid creating new objects in props, keep state close to where it is used.",
+"Local state for UI, Context for small global values, Redux for complex client state, TanStack Query for server data (caching, refetch). Do not put server data in Redux by default. Decide by how often it changes and how many components share it.",
+"A class component with componentDidCatch / getDerivedStateFromError that catches render errors in its children and shows a fallback UI instead of crashing the whole app. It does not catch event handler or async errors.",
+"Symptoms: memory keeps growing, page slows down. Common causes: missing useEffect cleanup, listeners or timers not cleared, setState after unmount. Compare heap snapshots in DevTools. Fix with cleanup functions and AbortController for fetch.",
+"Jest + React Testing Library: test behavior the user sees (render, click, text), not implementation. Mock API calls and modules (jest.mock), not the component itself. Test validation, conditional UI and error states. Be ready to say what you actually tested in your project."
+],[
+"Next.js is a React framework that adds routing, server rendering (SSR/SSG), API routes, image optimization and code splitting out of the box. Better SEO and first-load speed than plain client-side React.",
+"File-based routing: app/dashboard/page.js becomes /dashboard. Link does client-side navigation with prefetch. next/image gives resizing, lazy loading and modern formats.",
+"The store holds app state. A component dispatches an action describing what happened; a reducer (pure function) returns the new state; subscribed components re-render. Redux Toolkit (createSlice) removes boilerplate.",
+"CSR: HTML is empty and the browser builds the page with JS (dashboards). SSR: server builds HTML on each request (fresh data, SEO pages). SSG: HTML built at build time (blogs, docs, fastest). ISR: SSG that revalidates after some time.",
+"Server components render on the server, send no JS to the browser, and can access the DB and secrets directly. Client components ('use client') run in the browser and handle state, effects and events. Default to server, use client only when interactivity is needed.",
+"A server-state library: caches API responses by query key, handles loading and error states, refetches on focus, retries, supports pagination. After a mutation call queryClient.invalidateQueries(['key']) to refresh stale data. Replaces manual useEffect fetching.",
+"TanStack Query for server data, Redux for complex shared client state, Context for small rarely-changing values. Using Query for API data and Redux/Zustand for UI state together is common.",
+"Happens when the server HTML differs from the first client render (Date.now, window checks, random values, invalid HTML nesting). Fix by rendering browser-only values inside useEffect, or suppressHydrationWarning for unavoidable cases.",
+"Next caches at several levels: request memoization, data cache (fetch results), full-route cache (static HTML) and the browser router cache. Control with revalidate, cache: 'no-store', and revalidatePath / revalidateTag after changes.",
+"SEO: SSR/SSG, metadata, semantic HTML, sitemap. Core Web Vitals: LCP (loading), INP (responsiveness), CLS (layout shift). Improve with image optimization, lazy loading, code splitting, reserved space for images, less JS. Check with Lighthouse.",
+"Run a bundle analyzer first, then: dynamic imports for heavy components, tree-shaking, replace heavy libraries (moment with date-fns), remove unused packages, import only the functions you need, compress images."
+],null,null,[
+"list: ordered, mutable. tuple: ordered, immutable, hashable (can be a dict key). set: unordered unique items, fast membership checks. dict: key-value, fast lookup by key, keeps insertion order.",
+"Mutable objects can change in place (list, dict, set). Immutable ones cannot (int, str, tuple). It matters for function arguments, dict keys, and bugs when two names point to the same list.",
+"*args collects extra positional arguments as a tuple; **kwargs collects extra keyword arguments as a dict. Used for flexible functions and wrappers like decorators.",
+"try / except / else / finally. Catch specific exceptions, not a bare except. Raise custom exceptions (class MyError(Exception)) for business errors. finally always runs (cleanup). In FastAPI convert to HTTPException.",
+"Short syntax to build lists: [x*2 for x in nums if x > 0]. Also works for dicts and sets. Faster and more readable than loops for simple cases; avoid when the logic gets complex.",
+"A function that wraps another function to add behavior without changing its code (logging, auth, timing, caching). @decorator is shorthand for func = decorator(func). Use functools.wraps to keep the name. FastAPI route decorators are an example.",
+"A generator uses yield to produce values one at a time lazily, saving memory for large data. An iterator has __iter__ and __next__. Every generator is an iterator. Example: reading a huge file line by line.",
+"The with statement guarantees setup and cleanup (files, DB connections, locks). Implemented with __enter__ / __exit__ or @contextmanager. Example: with open('f') as f.",
+"def f(x, items=[]) shares the same list across calls, because defaults are created once. Fix: use items=None and create the list inside the function.",
+"Classes group data and behavior. Inheritance reuses parent behavior, super() calls the parent. Dunder methods customize objects: __init__, __str__, __repr__, __len__, __eq__. Prefer composition over deep inheritance.",
+"The GIL lets only one thread run Python bytecode at a time, so threads do not speed up CPU-bound work. Use multiprocessing for CPU tasks, threading or asyncio for I/O-bound tasks (API calls, DB). asyncio is single-thread cooperative concurrency.",
+"A blocking call (time.sleep, requests, heavy CPU) inside async def blocks the event loop, so every other request waits. Fix: use async libraries (httpx, async DB driver), or a plain def endpoint (FastAPI runs it in a thread pool), or run_in_executor.",
+"Python uses reference counting plus a garbage collector for cycles. Memory issues come from large lists, global caches and circular references. Use generators, __slots__, and tracemalloc to find leaks.",
+"Type hints (def f(x: int) -> str) document and check types with tools like mypy; they are not enforced at runtime. FastAPI and Pydantic use them for validation. pytest: simple test functions, fixtures, parametrize, monkeypatch for mocking.",
+"Palindrome: s == s[::-1]. Anagram: sorted(a) == sorted(b) or Counter(a) == Counter(b). Two-sum: loop with a dict seen; if target - n is in seen return the indexes, else seen[n] = i (O(n)). Practice saying the time complexity too."
+],[
+"REST: resources as URLs, HTTP methods (GET read, POST create, PUT/PATCH update, DELETE), stateless. Status codes: 200 ok, 201 created, 204 no content, 400 bad request, 401 unauthenticated, 403 forbidden, 404 not found, 409 conflict, 422 validation error, 500 server error.",
+"@app.get('/items/{id}'), @app.post('/items') with a Pydantic model as the body, response_model to shape output, HTTPException(404) for missing data, Depends(get_db) for the DB session.",
+"Pydantic validates and parses data using type hints (BaseModel). FastAPI uses it for request bodies, response models and auto docs. Invalid input returns 422 automatically. Supports custom validators and Field constraints.",
+"async def runs on the event loop: use it with async libraries (await). def runs in a thread pool, so blocking code is safe there. Using blocking code in async def blocks everything.",
+"Depends() declares reusable dependencies (DB session, current user, config) that FastAPI creates per request and injects into endpoints. It makes code testable (override dependencies) and keeps auth logic in one place.",
+"Middleware runs for every request and response (logging, timing, headers). CORS middleware adds headers so a browser app on another origin (your Next.js app) can call the API; configure allowed origins, never use * with credentials.",
+"Login: server verifies the password and issues a short-lived access token (JWT, 15-30 min) and a long-lived refresh token. Client sends the access token in the Authorization: Bearer header. When it expires, the refresh token gets a new one. JWT = header.payload.signature; the signature stops tampering, but the payload is only encoded, not encrypted.",
+"Django ORM maps models to tables; queries use lazy QuerySets. Migrations (makemigrations, migrate) track schema changes. Common tools: filter, annotate, select_related, transaction.atomic.",
+"FastAPI: fast, async, automatic validation and docs, great for APIs and AI services. Django: batteries included (ORM, admin, auth), best for full apps and admin-heavy products. Flask: minimal and flexible, you pick every piece. Choose by project needs.",
+"N+1: one query fetches N rows, then one extra query per row for related data. Fix in Django with select_related (joins, foreign keys) or prefetch_related (separate query, many-to-many or reverse). Detect with Django Debug Toolbar or query logs.",
+"Limit requests per user or IP in a time window. Implement at a gateway (API Gateway, Nginx) or with Redis counters / slowapi. Return 429 with Retry-After. Protects from abuse and cost spikes (important for LLM endpoints).",
+"Idempotency means repeating the same request has the same effect. For payments the client sends an Idempotency-Key; the server stores the key and result and returns the saved result on a retry instead of charging twice. Also needed for webhook retries.",
+"A stolen access token works until it expires, so keep expiry short, use HTTPS, store the refresh token in an httpOnly secure cookie, rotate refresh tokens, and keep a revoke list. Logout = delete tokens on the client and revoke the refresh token on the server.",
+"BackgroundTasks runs small jobs after the response is sent (emails, logs). For heavy or reliable jobs use a queue: Celery with Redis or RabbitMQ, with retries and monitoring.",
+"Custom exception classes plus exception handlers return a consistent JSON error format (code, message). Log with context (request id, user id), use structured logs, never expose stack traces to clients. Monitor with CloudWatch or similar."
+]];
 
-  // ---- Formatting: nested style, code block, table ----
-  window.inl=function(el,s){
-    s.split(/(\*\*[^*]+\*\*|!!.+?!!|\+\+.+?\+\+|@@.+?@@|~~.+?~~|%%.+?%%|\^\^.+?\^\^|`[^`]+`)/).forEach(function(t){
-      if(!t)return;
-      var k=t.slice(0,2),n;
-      if(t.length>2&&t.charAt(0)==="`"&&t.slice(-1)==="`"){n=document.createElement("code");n.textContent=t.slice(1,-1)}
-      else if(TK[k]&&t.length>4&&t.slice(-2)===k){n=document.createElement(TK[k][0]);if(TK[k][1])n.className=TK[k][1];inl(n,t.slice(2,-2))}
-      else n=document.createTextNode(t);
-      el.appendChild(n);
-    });
-  };
-  var oldFmt=window.fmt;
-  window.fmt=function(el,txt){
-    el.textContent="";
-    var L=txt.split("\n"),buf=[],i=0,fence=/^\s*`{1,3}\w*\s*$/;
-    function flush(){
-      if(!buf.length)return;
-      var t=document.createElement("div");oldFmt(t,buf.join("\n"));
-      while(t.firstChild)el.appendChild(t.firstChild);
-      buf=[];
-    }
-    while(i<L.length){
-      if(fence.test(L[i])){
-        var j=i+1;while(j<L.length&&!fence.test(L[j]))j++;
-        if(j<L.length){
-          flush();
-          var c=document.createElement("div");c.className="cd";c.textContent=L.slice(i+1,j).join("\n");
-          el.appendChild(c);i=j+1;continue;
-        }
-      }
-      if(L[i].trim().indexOf("\t")>0){
-        flush();
-        var tb=document.createElement("table"),head=true;
-        while(i<L.length&&L[i].trim().indexOf("\t")>0){
-          var tr=document.createElement("tr");
-          L[i].trim().split("\t").forEach(function(x){var td=document.createElement(head?"th":"td");inl(td,x.trim());tr.appendChild(td)});
-          tb.appendChild(tr);head=false;i++;
-        }
-        el.appendChild(tb);continue;
-      }
-      buf.push(L[i]);i++;
-    }
-    flush();
-  };
+/* ===== Data ===== */
+var LN={b:"Basic",m:"Mid",s:"Senior"},filt="all",tf="all",sf="all",qs="";
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=load("prep-checks",{}),E=load("prep-answers",{}),C=load("prep-custom",{}),CS=load("prep-sections",[]),TG=load("prep-tags",[]),TM=load("prep-tagmap",{});
+function save(){store("prep-checks",S)}
+function saveE(){store("prep-answers",E)}
+function saveC(){store("prep-custom",C)}
+function saveCS(){store("prep-sections",CS)}
+function saveTG(){store("prep-tags",TG)}
+function saveTM(){store("prep-tagmap",TM)}
 
-  // ---- Answer iruka illaya ----
-  function hasAns(k){
-    if(E[k]!==undefined)return !!E[k].trim();
-    var i=k.indexOf(":");
-    return !!((A[k.slice(0,i)]||[])[k.slice(i+1)]);
-  }
-  var sp=document.createElement("span");sp.className="sep";$("filters").appendChild(sp);
-  var fa=btn("",$("filters")),fn=btn("",$("filters"));
-  fa.setAttribute("data-s","a");fn.setAttribute("data-s","n");
-  fa.setAttribute("aria-pressed","false");fn.setAttribute("aria-pressed","false");
-
-  window.update=function(){
-    var tot=0,done=0,vis=0,T={b:[0,0],m:[0,0],s:[0,0]},CN={},NT=0,HA=0,NA=0;
-    var active=qs||tf!=="all"||sf!=="all";
-    each(list.children,function(d){
-      var n=0,c=0,v=0,na=0,lis=d.querySelectorAll("li");
-      each(lis,function(li){
-        var l=li.dataset.l,ok=li.querySelector("input").checked,tg=tagsOf(li.dataset.k),ha=hasAns(li.dataset.k);
-        var bd=li.querySelector(".ha");
-        if(!bd){bd=document.createElement("span");li.querySelector(".rb").insertBefore(bd,li.querySelector(".tgcs"))}
-        bd.className="ha "+(ha?"y":"n");bd.textContent=ha?"\u2713 Answer iruku":"Answer illa";
-        if(ha)HA++;else NA++;
-        tg.forEach(function(id){CN[id]=(CN[id]||0)+1});if(!tg.length)NT++;
-        T[l][0]++;if(ok)T[l][1]++;
-        var inF=(filt==="all"||l===filt)&&(tf==="all"||(tf==="none"?!tg.length:tg.indexOf(tf)>-1));
-        var inS=sf==="all"||(sf==="p"?!ok:sf==="d"?ok:sf==="a"?ha:!ha);
-        var mt=!qs||li.querySelector(".x").textContent.toLowerCase().indexOf(qs)>-1;
-        var show=inF&&inS&&mt;
-        li.classList.toggle("hide",!show);
-        if(inF){n++;if(ok)c++;if(!ha)na++}
-        if(show)v++;
-      });
-      d.classList.toggle("hide",lis.length>0?v===0:!!active);
-      if(active&&v>0)d.open=true;
-      d.classList.toggle("done",n>0&&c===n);
-      d.querySelector(".c").textContent=c+" / "+n+(na?" \u00b7 "+na+" answer illa":"");
-      d.querySelector(".mini i").style.width=(n?c/n*100:0)+"%";
-      tot+=n;done+=c;vis+=v;
-    });
-    var pc=tot?Math.round(done/tot*100):0;
-    $("all").style.width=pc+"%";$("pct").textContent=done+" / "+tot;
-    $("rp").textContent=pc+"%";$("ring").style.setProperty("--p",pc);
-    ["b","m","s"].forEach(function(k){$("st"+k).textContent=LN[k]+" "+T[k][1]+"/"+T[k][0]});
-    fa.textContent="Answer iruku ("+HA+")";fn.textContent="Answer illa ("+NA+")";
-    each(document.querySelectorAll("#tfilters [data-tf]"),function(b){
-      var key=b.getAttribute("data-tf"),nn=b.querySelector(".n");
-      b.setAttribute("aria-pressed",key===tf?"true":"false");
-      if(key==="all")nn.textContent="All";
-      else if(key==="none")nn.textContent="No tag ("+NT+")";
-      else{var g=TG.filter(function(x){return x.id===key})[0];if(g)nn.textContent=g.t+" ("+(CN[key]||0)+")"}
-    });
-    $("clr").classList.toggle("hide",!(filt!=="all"||active));
-    $("empty").classList.toggle("hide",vis>0||!list.children.length);
-  };
-  var oldSaveE=window.saveE;
-  window.saveE=function(){oldSaveE();update()};
-
-  // ---- Checkbox = tick, vera edam = expand ----
-  list.addEventListener("click",function(e){
-    var li=e.target.closest("li");
-    if(!li||e.target.closest("input,button,.ans"))return;
-    e.preventDefault();
-    li.querySelector(".rb>.ab").click();
+/* ===== Tags ===== */
+function tagsOf(k){return (TM[k]||[]).filter(function(id){return TG.some(function(g){return g.id===id})})}
+var PAL=["#2f5bd8","#1d8a6a","#b87400","#7a3fc2","#d6336c","#0b7285"];
+function tc(g){return g.h||PAL[(typeof g.c==="number"?g.c:TG.indexOf(g))%PAL.length]}
+function ink(c){var n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?"#1b1f23":"#fff"}
+var te=false,SW=["#d73a4a","#e99695","#fbca04","#0e8a16","#0075ca","#7057ff","#d876e3","#6a737d"];
+function editor(g){
+  var d=document.createElement("div");d.className="ted";var col=tc(g);
+  var nm=document.createElement("input");nm.type="text";nm.value=g.t;nm.maxLength=30;nm.setAttribute("aria-label","Tag name");
+  var pv=document.createElement("span");pv.className="tgc";
+  var cp=document.createElement("input");cp.type="color";cp.setAttribute("aria-label","Custom color");
+  function show(){pv.textContent=nm.value.trim()||"Preview";pv.style.background=col;pv.style.color=ink(col);cp.value=col;each(d.querySelectorAll(".sw"),function(b){b.setAttribute("aria-pressed",b.dataset.c===col?"true":"false")})}
+  d.appendChild(nm);
+  SW.forEach(function(c){var b=document.createElement("button");b.className="sw";b.dataset.c=c;b.style.background=c;b.setAttribute("aria-label","Color "+c);b.addEventListener("click",function(){col=c;show()});d.appendChild(b)});
+  cp.addEventListener("input",function(){col=cp.value;show()});nm.addEventListener("input",show);
+  var sv=document.createElement("button");sv.className="b-save";sv.textContent="Save";
+  sv.addEventListener("click",function(){var t=nm.value.trim().slice(0,30);if(t&&!TG.some(function(x){return x!==g&&x.t.toLowerCase()===t.toLowerCase()}))g.t=t;g.h=col;saveTG();te=false;refreshTags()});
+  d.appendChild(cp);d.appendChild(pv);d.appendChild(sv);show();return d;
+}
+function mkTag(t){t=t.trim().slice(0,30);if(!t)return null;var ex=TG.filter(function(g){return g.t.toLowerCase()===t.toLowerCase()})[0];if(ex)return ex;var g={id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:t,c:TG.length%PAL.length};TG.push(g);saveTG();return g}
+var shK=null,shFrom=null;
+function drawSheet(){
+  var box=$("tshl"),cur=tagsOf(shK);box.textContent="";
+  if(!TG.length){var e=document.createElement("div");e.className="tsh-empty";e.textContent="Innum tag illa. Keela oru per type panni Enter adinga.";box.appendChild(e)}
+  TG.forEach(function(g){
+    var b=document.createElement("button");b.className="tr";b.setAttribute("aria-pressed",cur.indexOf(g.id)>-1?"true":"false");
+    var d=document.createElement("i");d.className="dot";d.style.background=tc(g);
+    var n=document.createElement("span");n.className="n";n.textContent=g.t;
+    var ck=document.createElement("span");ck.className="ck";ck.textContent="\u2713";
+    b.appendChild(d);b.appendChild(n);b.appendChild(ck);
+    b.addEventListener("click",function(){toggleTag(g.id)});box.appendChild(b);
   });
+}
+function toggleTag(id){
+  var a=(TM[shK]||[]).slice(),i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);
+  if(a.length)TM[shK]=a;else delete TM[shK];saveTM();refreshTags();
+  var ix=TG.map(function(g){return g.id}).indexOf(id),bs=document.querySelectorAll("#tshl .tr");if(bs[ix])bs[ix].focus();
+}
+function openSheet(k,q,from){
+  shK=k;shFrom=from;$("tshq").textContent=q;drawSheet();
+  $("tsh").classList.remove("hide");document.body.style.overflow="hidden";
+  var i=$("tshi");i.value="";(TG.length?$("tshd"):i).focus();
+}
+function closeSheet(){$("tsh").classList.add("hide");document.body.style.overflow="";shK=null;if(shFrom)shFrom.focus()}
+function addFromSheet(){
+  var i=$("tshi"),g=mkTag(i.value);if(!g)return;
+  var a=(TM[shK]||[]).slice();if(a.indexOf(g.id)<0)a.push(g.id);TM[shK]=a;saveTM();i.value="";refreshTags();i.focus();
+}
+function refreshTags(){each(document.querySelectorAll("#list li"),function(li){if(li._tg)li._tg()});buildTF();if(shK)drawSheet();update()}
+function buildTF(){
+  var el=$("tfilters");el.textContent="";
+  if(tf!=="all"&&tf!=="none"&&!TG.some(function(g){return g.id===tf}))tf="all";
+  var h=document.createElement("span");h.className="tfh";h.textContent="Tags:";el.appendChild(h);
+  function tb(key,col){var b=document.createElement("button");b.setAttribute("data-tf",key);var d=document.createElement("i");d.className="dot";if(col)d.style.background=col;var n=document.createElement("span");n.className="n";n.textContent=key;b.appendChild(d);b.appendChild(n);el.appendChild(b)}
+  tb("all");TG.forEach(function(g){tb(g.id,tc(g))});if(TG.length)tb("none");
+  if(!TG.length){var nt=document.createElement("span");nt.className="tfn";nt.textContent="Tag illa. Pudhusa create pannunga:";el.appendChild(nt)}
+  if(tf!=="all"&&tf!=="none"){
+    var g0=TG.filter(function(g){return g.id===tf})[0],db=document.createElement("button");db.className="b-del";db.textContent="Delete this tag";
+    db.addEventListener("click",function(){
+      if(!db.dataset.a){db.dataset.a=1;db.textContent="Tap again to delete";setTimeout(function(){db.dataset.a="";db.textContent="Delete this tag"},4000);return}
+      TG=TG.filter(function(x){return x.id!==g0.id});
+      Object.keys(TM).forEach(function(k){TM[k]=TM[k].filter(function(id){return id!==g0.id});if(!TM[k].length)delete TM[k]});
+      tf="all";saveTG();saveTM();refreshTags();
+    });
+    var eb=document.createElement("button");eb.textContent=te?"Close editor":"Edit tag (name, color)";
+    eb.addEventListener("click",function(){te=!te;buildTF();update()});
+    el.appendChild(eb);el.appendChild(db);if(te)el.appendChild(editor(g0));
+  }
+  var ni=document.createElement("input");ni.className="tnew";ni.placeholder="+ New tag (Enter)";ni.setAttribute("aria-label","Create new tag");
+  ni.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var g=mkTag(ni.value);if(!g)return;refreshTags();var n2=document.querySelector("#tfilters .tnew");if(n2)n2.focus()});
+  el.appendChild(ni);
+}
 
-  // ---- Bulk add ----
-  var dlg=$("bk"),last=null;
-  var ob=btn("+ Bulk add",document.querySelector(".tools"));
-  var bm=document.createElement("div");bm.id="bmsg";bm.className="hide";bm.setAttribute("role","status");
-  var bt=document.createElement("span");bm.appendChild(bt);
-  var ub=btn("Undo",bm);list.parentNode.insertBefore(bm,list);
+/* ===== Answer formatting ===== */
+var TK={"**":["mark",""],"!!":["b",""],"++":["u",""],"@@":["em",""],"~~":["s",""],"%%":["span","gr"],"^^":["span","rd"]};
+function inl(el,s){
+  s.split(/(\*\*[^*]+\*\*|!!.+?!!|\+\+.+?\+\+|@@.+?@@|~~.+?~~|%%.+?%%|\^\^.+?\^\^|`[^`]+`)/).forEach(function(t){
+    if(!t)return;
+    var k=t.slice(0,2),n;
+    if(t.length>2&&t.charAt(0)==="`"&&t.slice(-1)==="`"){n=document.createElement("code");n.textContent=t.slice(1,-1)}
+    else if(TK[k]&&t.length>4&&t.slice(-2)===k){n=document.createElement(TK[k][0]);if(TK[k][1])n.className=TK[k][1];inl(n,t.slice(2,-2))}
+    else n=document.createTextNode(t);
+    el.appendChild(n);
+  });
+}
+function codeBox(el,t){var c=document.createElement("div");c.className="cd";c.textContent=t;el.appendChild(c)}
+function fmtLine(el,ln){
+  ln=ln.trim();if(!ln)return;
+  if(/^(function |Example: function|const |let |@app|def |class )/.test(ln)){codeBox(el,ln.replace(/^Example:\s*/,""));return}
+  var parts=ln.charAt(0)==="-"?[ln.replace(/^-\s*/,"")]:ln.replace(/\.\s+(?=[A-Z])/g,".\u0001").split("\u0001");
+  parts.forEach(function(p){
+    p=p.trim();if(!p)return;
+    var b=document.createElement("div");b.className="bp";
+    var mt=p.match(/^([^:*]{2,40}):\s+(.*)$/);
+    if(mt){var g=document.createElement("strong");g.textContent=mt[1]+":";b.appendChild(g);b.appendChild(document.createTextNode(" "));inl(b,mt[2])}
+    else inl(b,p);
+    el.appendChild(b);
+  });
+}
+function fmt(el,txt){
+  el.textContent="";
+  var L=txt.split("\n"),i=0,fence=/^\s*`{1,3}\w*\s*$/;
+  function isRow(l){return l!==undefined&&l.trim().indexOf("\t")>0}
+  while(i<L.length){
+    if(fence.test(L[i])){
+      var j=i+1;while(j<L.length&&!fence.test(L[j]))j++;
+      if(j<L.length){codeBox(el,L.slice(i+1,j).join("\n"));i=j+1;continue}
+    }
+    if(isRow(L[i])){
+      var tb=document.createElement("table"),head=true;
+      while(isRow(L[i])){
+        var tr=document.createElement("tr");
+        L[i].trim().split("\t").forEach(function(x){var td=document.createElement(head?"th":"td");inl(td,x.trim());tr.appendChild(td)});
+        tb.appendChild(tr);head=false;i++;
+      }
+      el.appendChild(tb);continue;
+    }
+    fmtLine(el,L[i]);i++;
+  }
+}
 
+/* ===== List ===== */
+function ALL(){return D.map(function(s,i){return [s[0],s[1],i]}).concat(CS.map(function(s){return [s.t,[],"s_"+s.id]}))}
+function mk(t){var b=document.createElement("button");b.textContent=t;b.className="ab sm";return b}
+function hasAns(k){
+  if(E[k]!==undefined)return !!E[k].trim();
+  var i=k.indexOf(":");
+  return !!((A[k.slice(0,i)]||[])[k.slice(i+1)]);
+}
+var list=$("list");
+function render(){
+var op={},first=!list.children.length;
+each(list.children,function(d,i){if(d.open)op[i]=1});
+list.innerHTML="";
+ALL().forEach(function(sec,pos){var si=sec[2];
+  var d=document.createElement("details");d.open=first?pos===0:!!op[pos];
+  var sm=document.createElement("summary");
+  sm.innerHTML='<span class="t"></span><span class="c"></span><span class="mini"><i></i></span>';
+  sm.querySelector(".t").textContent=sec[0];d.appendChild(sm);
+  var ul=document.createElement("ul");
+  sec[1].concat(C[si]||[]).forEach(function(it,ii){
+    var p=it.split("|"),k=p[2]?si+":"+p[2]:si+":"+ii;
+    var li=document.createElement("li");li.dataset.l=p[0];li.dataset.k=k;
+    var lb=document.createElement("label");
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!S[k];
+    cb.addEventListener("change",function(){if(cb.checked)S[k]=1;else delete S[k];save();update()});
+    var x=document.createElement("span");x.className="x";x.textContent=p[1];
+    var lv=document.createElement("span");lv.className="lv "+p[0];lv.textContent=LN[p[0]];
+    lb.appendChild(cb);lb.appendChild(x);lb.appendChild(lv);li.appendChild(lb);ul.appendChild(li);
+    var def=p[2]?"":((A[si]||[])[ii]||""),bt=document.createElement("button"),box=document.createElement("div"),vw=document.createElement("div"),ta=document.createElement("textarea"),ctl=document.createElement("div");
+    bt.className="ab";box.className="ans hide";ta.className="ed hide";ta.placeholder="Text select pannitu mela irukkura button tap pannunga. '- ' line munnadi = bullet point";
+    var eb=mk("Edit"),sv=mk("Save"),hb=document.createElement("div"),rd=mk("Reset to default");
+    sv.classList.add("hide");hb.className="fbar hide";eb.classList.add("b-edit");sv.classList.add("b-save");rd.classList.add("b-ghost");
+    var fl=document.createElement("div");fl.className="fl";fl.textContent="Text select pannitu, style tap pannunga:";hb.appendChild(fl);
+    function cur(){return E[k]!==undefined?E[k]:def}
+    function lab(){bt.textContent=box.classList.contains("hide")?(cur()?"Show answer":"Add answer"):"Hide answer"}
+    function paint(){fmt(vw,cur()||"Answer innum illa. Edit pannitu ungaloda answer ezhudhunga.");vw.classList.remove("hide");ta.classList.add("hide");sv.classList.add("hide");hb.classList.add("hide");eb.textContent="Edit";eb.classList.remove("b-cancel");lab()}
+    eb.addEventListener("click",function(){
+      if(!ta.classList.contains("hide")){paint();return}
+      ta.value=cur();ta.classList.remove("hide");vw.classList.add("hide");sv.classList.remove("hide");hb.classList.remove("hide");eb.textContent="Cancel";eb.classList.add("b-cancel");ta.focus();
+    });
+    sv.addEventListener("click",function(){var v=ta.value.trim();if(v===def)delete E[k];else E[k]=v;saveE();paint();update()});
+    rd.addEventListener("click",function(){delete E[k];saveE();paint();update()});
+    bt.addEventListener("click",function(){box.classList.toggle("hide");lab()});
+    [["Highlight","**"],["Bold","!!"],["Underline","++"],["Italic","@@"],["Strike","~~"],["Green","%%"],["Red","^^"],["Code","`"]].forEach(function(o){
+      var b=mk(o[0]);b.className="fmt f-"+o[0].toLowerCase();
+      b.addEventListener("click",function(){var s=ta.selectionStart,e=ta.selectionEnd;if(s===e)return;ta.value=ta.value.slice(0,s)+o[1]+ta.value.slice(s,e)+o[1]+ta.value.slice(e)});
+      hb.appendChild(b);
+    });
+    ctl.className="acts";ctl.appendChild(sv);ctl.appendChild(eb);
+    if(def)ctl.appendChild(rd);
+    if(p[2]){
+      var dl=mk("Delete question");dl.classList.add("b-del");
+      dl.addEventListener("click",function(){
+        if(!dl.dataset.a){dl.dataset.a=1;dl.textContent="Tap again to delete";setTimeout(function(){dl.dataset.a="";dl.textContent="Delete question"},4000);return}
+        C[si]=(C[si]||[]).filter(function(x){return x.split("|")[2]!==p[2]});
+        delete E[k];delete S[k];delete TM[k];saveTM();saveC();saveE();save();render();update();
+      });
+      ctl.appendChild(dl);
+    }
+    box.appendChild(vw);box.appendChild(hb);box.appendChild(ta);box.appendChild(ctl);
+    var rb=document.createElement("div");rb.className="rb";rb.appendChild(bt);
+    var tgb=document.createElement("button");tgb.className="ab";tgb.textContent="+ Tag";tgb.setAttribute("aria-haspopup","dialog");
+    var ha=document.createElement("span");ha.className="ha";
+    var cc=document.createElement("span");cc.className="tgcs";
+    tgb.addEventListener("click",function(){openSheet(k,p[1],tgb)});
+    function drawTags(){cc.textContent="";tagsOf(k).forEach(function(id){var g=TG.filter(function(x){return x.id===id})[0],sp=document.createElement("span");sp.className="tgc";sp.textContent=g.t;sp.style.background=tc(g);sp.style.color=ink(tc(g));cc.appendChild(sp)})}
+    li._tg=drawTags;
+    rb.appendChild(tgb);rb.appendChild(ha);rb.appendChild(cc);li.appendChild(rb);li.appendChild(box);drawTags();paint();
+  });
+  d.appendChild(ul);
+  var f=document.createElement("div");f.className="addq hide";
+  var sel=document.createElement("select");sel.setAttribute("aria-label","Level");[["b","Basic"],["m","Mid"],["s","Senior"]].forEach(function(o){sel.add(new Option(o[1],o[0]))});
+  var inp=document.createElement("input");inp.placeholder="Pudhu question inga ezhudhunga";inp.setAttribute("aria-label","New question");
+  var ta2=document.createElement("textarea");ta2.placeholder="Answer (optional). '- ' munnadi = bullet point";ta2.setAttribute("aria-label","New answer");
+  var ad=document.createElement("button");ad.textContent="Add question";
+  function addQ(){var t=inp.value.trim().replace(/\|/g,"/");if(!t)return;var id="c"+Date.now().toString(36);(C[si]=C[si]||[]).push(sel.value+"|"+t+"|"+id);var a=ta2.value.trim();if(a){E[si+":"+id]=a;saveE()}saveC();render();update()}
+  ad.addEventListener("click",addQ);inp.addEventListener("keydown",function(e){if(e.key==="Enter")addQ()});
+  f.appendChild(sel);f.appendChild(inp);f.appendChild(ta2);f.appendChild(ad);
+  var row=document.createElement("div");row.className="srow";
+  var tq=document.createElement("button");tq.className="ab";tq.textContent="+ Add question";
+  tq.addEventListener("click",function(){var h=f.classList.toggle("hide");tq.textContent=h?"+ Add question":"Close form";if(!h)inp.focus()});
+  row.appendChild(tq);
+  if(typeof si==="string"){
+    var dsb=document.createElement("button");dsb.className="b-del";dsb.textContent="Delete section";
+    dsb.addEventListener("click",function(){
+      if(!dsb.dataset.a){dsb.dataset.a=1;dsb.textContent="Tap again to delete";setTimeout(function(){dsb.dataset.a="";dsb.textContent="Delete section"},4000);return}
+      CS=CS.filter(function(x){return "s_"+x.id!==si});delete C[si];
+      [S,E,TM].forEach(function(o){Object.keys(o).forEach(function(k){if(k.indexOf(si+":")===0)delete o[k]})});
+      saveCS();saveC();save();saveE();saveTM();render();update();
+    });
+    row.appendChild(dsb);
+  }
+  d.appendChild(row);d.appendChild(f);list.appendChild(d);
+});}
+
+function update(){
+  var tot=0,done=0,vis=0,T={b:[0,0],m:[0,0],s:[0,0]},CN={},NT=0,HA=0,NA=0;
+  var active=qs||tf!=="all"||sf!=="all";
+  each(list.children,function(d){
+    var n=0,c=0,v=0,na=0,lis=d.querySelectorAll("li");
+    each(lis,function(li){
+      var l=li.dataset.l,ok=li.querySelector("input").checked,tg=tagsOf(li.dataset.k),ha=hasAns(li.dataset.k),bd=li.querySelector(".ha");
+      bd.className="ha "+(ha?"y":"n");bd.textContent=ha?"\u2713 Answer iruku":"Answer illa";
+      if(ha)HA++;else NA++;
+      tg.forEach(function(id){CN[id]=(CN[id]||0)+1});if(!tg.length)NT++;
+      T[l][0]++;if(ok)T[l][1]++;
+      var inF=(filt==="all"||l===filt)&&(tf==="all"||(tf==="none"?!tg.length:tg.indexOf(tf)>-1));
+      var inS=sf==="all"||(sf==="p"?!ok:sf==="d"?ok:sf==="a"?ha:!ha);
+      var mt=!qs||li.querySelector(".x").textContent.toLowerCase().indexOf(qs)>-1;
+      var show=inF&&inS&&mt;
+      li.classList.toggle("hide",!show);
+      if(inF){n++;if(ok)c++;if(!ha)na++}
+      if(show)v++;
+    });
+    d.classList.toggle("hide",lis.length>0?v===0:!!active);
+    if(active&&v>0)d.open=true;
+    d.classList.toggle("done",n>0&&c===n);
+    d.querySelector(".c").textContent=c+" / "+n+(na?" \u00b7 "+na+" answer illa":"");
+    d.querySelector(".mini i").style.width=(n?c/n*100:0)+"%";
+    tot+=n;done+=c;vis+=v;
+  });
+  var pc=tot?Math.round(done/tot*100):0;
+  $("all").style.width=pc+"%";$("pct").textContent=done+" / "+tot;
+  $("rp").textContent=pc+"%";$("ring").style.setProperty("--p",pc);
+  ["b","m","s"].forEach(function(k){$("st"+k).textContent=LN[k]+" "+T[k][1]+"/"+T[k][0]});
+  $("fa").textContent="Answer iruku ("+HA+")";$("fn").textContent="Answer illa ("+NA+")";
+  each(document.querySelectorAll("#tfilters [data-tf]"),function(b){
+    var key=b.getAttribute("data-tf"),nn=b.querySelector(".n");
+    b.setAttribute("aria-pressed",key===tf?"true":"false");
+    if(key==="all")nn.textContent="All";
+    else if(key==="none")nn.textContent="No tag ("+NT+")";
+    else{var g=TG.filter(function(x){return x.id===key})[0];if(g)nn.textContent=g.t+" ("+(CN[key]||0)+")"}
+  });
+  $("clr").classList.toggle("hide",!(filt!=="all"||active));
+  $("empty").classList.toggle("hide",vis>0||!list.children.length);
+}
+
+/* Checkbox = tick, vera edam = expand */
+list.addEventListener("click",function(e){
+  var li=e.target.closest("li");
+  if(!li||e.target.closest("input,button,.ans"))return;
+  e.preventDefault();
+  li.querySelector(".rb>.ab").click();
+});
+
+/* ===== Buttons and filters ===== */
+var ns=$("ns");
+function addS(){var t=ns.value.trim();if(!t)return;CS.push({id:Date.now().toString(36),t:t});saveCS();ns.value="";render();update();var l=list.lastElementChild;if(l){l.open=true;l.scrollIntoView()}}
+$("nsb").addEventListener("click",addS);ns.addEventListener("keydown",function(e){if(e.key==="Enter")addS()});
+$("filters").addEventListener("click",function(e){
+  var f=e.target.getAttribute("data-f"),s=e.target.getAttribute("data-s");
+  if(f)filt=f;else if(s)sf=sf===s?"all":s;else return;
+  pressed();update();
+});
+function pressed(){
+  each(document.querySelectorAll("[data-f]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===filt?"true":"false")});
+  each(document.querySelectorAll("[data-s]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s")===sf?"true":"false")});
+}
+$("tfilters").addEventListener("click",function(e){
+  var b=e.target.closest("[data-tf]");if(!b)return;
+  var f=b.getAttribute("data-tf");
+  te=false;tf=(tf===f&&f!=="all")?"all":f;buildTF();update();
+});
+$("tshd").addEventListener("click",closeSheet);
+$("tsb").addEventListener("click",closeSheet);
+$("tsha").addEventListener("click",addFromSheet);
+$("tshi").addEventListener("keydown",function(e){if(e.key==="Enter")addFromSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&shK!==null)closeSheet()});
+function clearF(){filt="all";tf="all";sf="all";qs="";$("q").value="";pressed();buildTF();update()}
+$("clr").addEventListener("click",clearF);$("clr2").addEventListener("click",clearF);
+$("more").addEventListener("click",function(){var h=$("mm").classList.toggle("hide");this.setAttribute("aria-expanded",h?"false":"true")});
+$("nst").addEventListener("click",function(){var h=$("nsw").classList.toggle("hide");this.textContent=h?"+ Add section":"Close";if(!h)ns.focus()});
+var rs=$("reset"),armed=false;
+rs.addEventListener("click",function(){
+  if(!armed){armed=true;rs.textContent="Tap again to clear all ticks";setTimeout(function(){armed=false;rs.textContent="Reset all ticks"},4000);return}
+  S={};save();armed=false;rs.textContent="Reset all ticks";
+  each(document.querySelectorAll("#list li input"),function(c){c.checked=false});
+  update();
+});
+$("exp").addEventListener("click",function(){
+  var b=new Blob([JSON.stringify({S:S,E:E,C:C,CS:CS,TG:TG,TM:TM})],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="prep-backup.json";a.click();
+});
+var im=$("impf");
+$("imp").addEventListener("click",function(){im.click()});
+im.addEventListener("change",function(){
+  var r=new FileReader();
+  r.onload=function(){
+    var o;try{o=JSON.parse(r.result)}catch(e){}
+    if(!o||typeof o!=="object"||!(o.S||o.E||o.C)){alert("Invalid backup file");return}
+    if(!confirm("Ippo irukkura data ellam poi, backup la irukkura data varum. Continue pannalama?"))return;
+    S=o.S||{};E=o.E||{};C=o.C||{};CS=o.CS||[];TG=o.TG||[];TM=o.TM||{};tf="all";
+    save();saveE();saveC();saveCS();saveTG();saveTM();render();buildTF();update();
+  };
+  if(im.files[0])r.readAsText(im.files[0]);
+  im.value="";
+});
+$("q").addEventListener("input",function(e){qs=e.target.value.trim().toLowerCase();update()});
+$("exa").addEventListener("click",function(){each(list.children,function(d){d.open=true})});
+$("cla").addEventListener("click",function(){each(list.children,function(d){d.open=false})});
+var root=document.documentElement;
+try{var sth=localStorage.getItem("prep-theme");if(sth)root.setAttribute("data-theme",sth)}catch(e){}
+$("theme").addEventListener("click",function(){
+  var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";
+  root.setAttribute("data-theme",nx);try{localStorage.setItem("prep-theme",nx)}catch(e){}
+});
+var up=$("up");
+window.addEventListener("scroll",function(){up.classList.toggle("hide",window.scrollY<500)},{passive:true});
+up.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+
+render();buildTF();update();
+
+/* ===== Bulk add ===== */
+(function(){
+  var dlg=$("bk"),bm=$("bmsg"),last=null;
   function parse(){
     var lines=$("bkt").value.split(/\r?\n/),out=[],cur=null;
     var qr=/^\s*(?:\d+[.)]\s*)?Q\d*\s*[:.)]\s*(.+)$/i;
@@ -202,7 +722,7 @@ Illana line ku oru question mattum podalam."></textarea>
     $("bka").textContent="Add "+r.q.length;
     $("bka").disabled=!r.q.length||(nw&&!$("bkn").value.trim());
   }
-  ob.addEventListener("click",function(){
+  $("bulk").addEventListener("click",function(){
     var s=$("bks"),open=-1;s.textContent="";
     each(list.children,function(d,i){if(open<0&&d.open)open=i});
     ALL().forEach(function(x){s.add(new Option(x[0],x[2]))});
@@ -227,12 +747,12 @@ Illana line ku oru question mattum podalam."></textarea>
     });
     saveC();saveE();render();clearF();
     $("bkt").value="";$("bkn").value="";dlg.close();
-    bt.textContent=r.q.length+" questions add aachu";bm.classList.remove("hide");
+    $("bmt").textContent=r.q.length+" questions add aachu";bm.classList.remove("hide");
     var pos=ALL().map(function(x){return String(x[2])}).indexOf(si);
     if(list.children[pos])list.children[pos].open=true;
     bm.scrollIntoView({block:"center"});
   });
-  ub.addEventListener("click",function(){
+  $("bmu").addEventListener("click",function(){
     if(!last)return;
     var si=last.si;
     C[si]=(C[si]||[]).filter(function(x){return last.ids.indexOf(x.split("|")[2])<0});
@@ -241,23 +761,11 @@ Illana line ku oru question mattum podalam."></textarea>
     last=null;save();saveC();saveCS();saveTM();saveE();render();update();
     bm.classList.add("hide");
   });
-
-  render();update();
 })();
 
-/* ===== 2. Turso cloud sync ===== */
+/* ===== Turso cloud sync ===== */
 (function(){
   var on=false,busy=false,timer=null;
-  var bar=document.createElement("div");
-  bar.innerHTML='<form class="adds" id="cf" style="margin:0 0 8px">'+
-    '<input id="cu" placeholder="Username" autocomplete="username" aria-label="Username" required>'+
-    '<input id="cp" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>'+
-    '<input id="cc" placeholder="Signup code (first time mattum)" aria-label="Signup code">'+
-    '<button type="submit">Login</button><button type="button" id="cs">Signup</button></form>'+
-    '<div class="row" style="margin-bottom:8px"><span id="cm" class="sub" style="margin:0" role="status"></span>'+
-    '<button type="button" id="co" class="hide">Logout</button></div>';
-  document.querySelector(".wrap").insertBefore(bar,document.querySelector(".top"));
-  function $(i){return document.getElementById(i)}
   function msg(t){$("cm").textContent=t}
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
@@ -308,7 +816,7 @@ Illana line ku oru question mattum podalam."></textarea>
     try{
       var r=await api("/api/data","GET");
       if(r.s===401){mode(false);msg("Cloud sync ku login pannunga")}
-      else if(r.s!==200)msg("Cloud error: "+(r.j.error||r.s));
+      else if(r.s!==200||!("version" in r.j))msg("Cloud error: "+(r.j.error||r.s));
       else{
         mode(true);msg("Synced");
         var d=r.j.data,v=r.j.version,dirty=get("prep-dirty")==="1";
