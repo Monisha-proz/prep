@@ -1,0 +1,9 @@
+{
+  "name": "interview-prep",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@libsql/client": "^0.15.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
